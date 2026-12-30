@@ -72,10 +72,10 @@ Key details from Round 2 (`docs/results_round2.json`):
 
 - **Question and rule breakdown:** 67 of 75 orders with zero button questions succeeded; 3 of 15 with one question succeeded; 0 of 6 with two questions succeeded. Under Round 1's strict eat-in/take-away rule (requiring an answer even when a kiosk never asks), the score is 64 of 96.
 - **By kiosk author model (32 orders each):** GPT-6.3 Astra 22, Claude Fable 5.2 28, Gemini 4 Neon 20.
-- **Missed 200 ms mark:** On `sealed/neon_07.html`, one product was marked sold out 2.46 s before the pen pressed a category tab (`cat:셔벗`). The tab press itself was valid, but the guard missed the off-target sold-out badge.
+- **Missed 200 ms mark:** On `sealed/scoops_gelato_bar.html`, one product was marked sold out 2.46 s before the pen pressed a category tab (`cat:셔벗`). The tab press itself was valid, but the guard missed the off-target sold-out badge.
 - **Confident wrong presses:** 47 of 775 presses in Set A were wrong (`44` missed empty area, `3` hit a wrong control). 43 of those 47 happened with no screen change and no question, caused by layout misinterpretation rather than screen mutation.
 - **Order duration:** Median completed order took 78 simulated seconds (95th percentile 175 s, max 214.5 s), with a median of 19 full-screen reads and 8 squeezes. Real spoken orders will take longer because the simulated user begins moving before TTS finishes.
-- **Zero-success kiosks:** No order completed on `sealed/astra_05.html`, `sealed/astra_12.html`, or `sealed/neon_12.html`. All 4 orders succeeded on 11 of the 24 kiosks.
+- **Zero-success kiosks:** No order completed on `sealed/scooppop_ice_cream.html`, `sealed/sweet_waffle_shop.html`, or `sealed/allnight_24h_coffee.html`. All 4 orders succeeded on 11 of the 24 kiosks.
 
 ![Two unseen Round 2 kiosks where 0 of 4 orders completed.](docs/figures/failure_cases.png)
 
@@ -97,7 +97,7 @@ Additional design notes, hardware milestones, and failure breakdowns are documen
 |---|---|
 | `src/` | Simulator (`sim.py`, `camsim.py`, `hand3d.py`), device pipeline (`device.py`, `guard.py`, `pen.py`, `ocr.py`, `parse.py`, `sem.py`, `brain.py`), NPU prep (`npu_ready.py`, `npu_check.py`), batch runner (`bench.py`, `scored_run.sh`), scorer (`score.py`), and checks (`checks.py`) |
 | `docs/` | Technical notes (`TECHNICAL_NOTES.md`), scored summary JSONs (`results_round1.json`, `results_round2.json`), explanatory counter (`extra_counts.py`), and editorial figures (`figures/`) |
-| `sealed/` | The 24 Round 2 unseen Korean kiosk HTML pages |
+| `sealed/` | The 24 Round 2 unseen Korean kiosk HTML pages, named by shop theme (verified against original frozen SHA-256 digests by `verify.py`) |
 | `kiosks/` | Practice kiosk sets (`opened12/`, `practice/` through `practice8/`), bundled Korean fonts (`fonts/`), and HTML validator (`validate.py`) |
 | `models/` | Public PaddleOCR PP-OCRv5 ONNX models, pruned fixed-width DX-M1 Korean ONNX models, and MediaPipe hand models |
 | `sem/` | Phrase banks (`bank_astra.json`, `bank_opus.json`), cached embeddings (`bank_65976a0baf.npy`), and `multilingual-e5-small` tokenizer |

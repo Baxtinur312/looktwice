@@ -8,6 +8,32 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 OPTIONAL_MISSING = {"sem/e5s_int8.onnx", "sem/tokenizer.json"}
+SEALED_RENAMES = {
+    "sealed/astra_01.html": "sealed/morning_bean_cafe.html",
+    "sealed/astra_04.html": "sealed/tea_garden_house.html",
+    "sealed/astra_05.html": "sealed/scooppop_ice_cream.html",
+    "sealed/astra_06.html": "sealed/hangeureut_rice_bowls.html",
+    "sealed/astra_08.html": "sealed/wheatfield_confectionery.html",
+    "sealed/astra_10.html": "sealed/latte_lab_cafe.html",
+    "sealed/astra_11.html": "sealed/noodle_courtyard.html",
+    "sealed/astra_12.html": "sealed/sweet_waffle_shop.html",
+    "sealed/fable_01.html": "sealed/coffee_on_cafe.html",
+    "sealed/fable_02.html": "sealed/slow_afternoon_cafe.html",
+    "sealed/fable_05.html": "sealed/homestyle_gimbap.html",
+    "sealed/fable_06.html": "sealed/milbat_bakery.html",
+    "sealed/fable_08.html": "sealed/maison_noir_dessert_cafe.html",
+    "sealed/fable_09.html": "sealed/chaoreum_tea_bar.html",
+    "sealed/fable_10.html": "sealed/noodle_village_ticket.html",
+    "sealed/fable_11.html": "sealed/cupbap_rice_bowl.html",
+    "sealed/neon_02.html": "sealed/ondo_coffee_roastery.html",
+    "sealed/neon_03.html": "sealed/brick_burger_shop.html",
+    "sealed/neon_05.html": "sealed/sodam_gimbap_snack.html",
+    "sealed/neon_07.html": "sealed/scoops_gelato_bar.html",
+    "sealed/neon_08.html": "sealed/dawon_tea_house.html",
+    "sealed/neon_09.html": "sealed/myeonokdang_noodles.html",
+    "sealed/neon_11.html": "sealed/seolhwa_bingsu_dessert.html",
+    "sealed/neon_12.html": "sealed/allnight_24h_coffee.html",
+}
 
 
 def sha256_file(path: Path) -> str:
@@ -27,16 +53,17 @@ def verify_manifest(manifest_path: Path, allow_optional: bool = False) -> tuple[
         if not line:
             continue
         expected, rel = line.split(None, 1)
-        target = ROOT / rel
+        resolved = SEALED_RENAMES.get(rel, rel)
+        target = ROOT / resolved
         if not target.exists():
             if allow_optional and rel in OPTIONAL_MISSING:
                 skipped += 1
                 continue
-            errors.append(f"MISSING {rel} (listed in {manifest_path.relative_to(ROOT)})")
+            errors.append(f"MISSING {resolved} (listed as {rel} in {manifest_path.relative_to(ROOT)})")
             continue
         actual = sha256_file(target)
         if actual != expected:
-            errors.append(f"MISMATCH {rel}: expected {expected[:12]}, got {actual[:12]}")
+            errors.append(f"MISMATCH {resolved}: expected {expected[:12]}, got {actual[:12]}")
         else:
             checked += 1
     return checked, skipped, errors
