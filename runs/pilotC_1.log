@@ -1,0 +1,18 @@
+fable_44.html|2|0|timed|1.2|0|clean OK finish payment screen wrong 0 late200 [] t 107.4 real 129.1  bad 0 replay [True, True]
+fable_44.html|2|0|timed|1.2|0|0|full no timeout fired wrong 0 late200 [] t 10.9 real 4.9 ['timeout', 562, 0.0, True, 'page'] bad 1 replay 
+fable_44.html|2|0|timed|1.2|0|0|nolive no timeout fired wrong 0 late200 [] t 10.9 real 3.8 ['timeout', 562, 0.0, True, 'page'] bad 1 replay 
+fable_44.html|2|0|timed|1.2|0|1|full no timeout fired wrong 0 late200 [] t 52.4 real 6.1 ['promo', 651, -0.05, True, 'cat'] bad 1 replay 
+fable_44.html|2|0|timed|1.2|0|1|nolive no timeout fired wrong 0 late200 [] t 52.4 real 4.8 ['promo', 651, -0.05, True, 'cat'] bad 1 replay 
+fable_44.html|2|0|timed|1.2|0|2|full no timeout rest wrong 0 late200 [] t 75.7 real 7.7 ['notice', 968, 0.6, True, 'temp'] bad 0 replay 
+fable_44.html|2|0|timed|1.2|0|2|nolive no timeout fired wrong 0 late200 [(0.6, 'notice')] t 74.6 real 4.4 ['notice', 968, 0.6, True, 'temp'] bad 1 replay 
+fable_44.html|2|0|timed|1.2|0|3|full no timeout read wrong 0 late200 [] t 107.0 real 5.5 ['promo', 167, 0.3, True, 'next'] bad 0 replay 
+fable_44.html|2|0|timed|1.2|0|3|nolive no timeout settle wrong 0 late200 [(0.3, 'promo')] t 105.8 real 2.8 ['promo', 167, 0.3, True, 'next'] bad 1 replay 
+neon_39.html|2|0|timed|1.2|0|clean OK finish payment screen wrong 0 late200 [] t 60.8 real 84.9  bad 0 replay [True, True]
+neon_39.html|2|0|timed|1.2|0|0|full no timeout settle wrong 0 late200 [] t 13.2 real 8.3 ['timeout', 562, 0.0, True, 'cat'] bad 1 replay 
+neon_39.html|2|0|timed|1.2|0|0|nolive no timeout settle wrong 0 late200 [] t 13.2 real 5.9 ['timeout', 562, 0.0, True, 'cat'] bad 1 replay 
+neon_39.html|2|0|timed|1.2|0|1|full no timeout fired wrong 0 late200 [] t 30.4 real 6.1 ['promo', 651, -0.05, True, 'temp'] bad 1 replay 
+neon_39.html|2|0|timed|1.2|0|1|nolive no timeout fired wrong 0 late200 [] t 30.4 real 4.7 ['promo', 651, -0.05, True, 'temp'] bad 1 replay 
+neon_39.html|2|0|timed|1.2|0|2|full no timeout guide wrong 0 late200 [] t 48.5 real 6.6 ['notice', 968, 0.6, True, 'pay'] bad 0 replay 
+neon_39.html|2|0|timed|1.2|0|2|nolive no timeout settle wrong 0 late200 [(0.6, 'notice')] t 47.3 real 3.2 ['notice', 968, 0.6, True, 'pay'] bad 1 replay 
+neon_39.html|2|0|timed|1.2|0|3|full no timeout guide wrong 0 late200 [] t 60.4 real 5.8 ['promo', 167, 0.3, True, 'skip offer'] bad 0 replay 
+neon_39.html|2|0|timed|1.2|0|3|nolive no timeout fired wrong 0 late200 [(0.3, 'promo')] t 59.2 real 2.9 ['promo', 167, 0.3, True, 'skip offer'] bad 1 replay 

@@ -1,0 +1,113 @@
+<!doctype html><html lang="ko"><meta charset=utf-8><title>든든도시락</title><style>
+*{box-sizing:border-box}body{font:34px/1.35 'Do Hyeon',sans-serif;margin:0;width:1080px;height:1920px;overflow:hidden;word-break:keep-all}main{height:100%;display:flex;flex-direction:column}h1,h2,h3,p{margin:0}h1{font-size:80px}h2{font-size:52px}small{font-size:26px}button{font:inherit;color:inherit;background:white;cursor:pointer;border:0;min-width:76px;min-height:78px;padding:14px}button>*{pointer-events:none}button:active{filter:brightness(.84)}
+.row,.col,.unit,.qty,.entry,.box{display:flex;gap:18px}.entry,.col,.box{flex-direction:column}.row,.unit,.qty{align-items:center;justify-content:space-between}.row>button,.grow{flex:1;min-width:0}.center,.qty,.entry{align-items:center;justify-content:center;text-align:center}.fill{flex:1;min-height:0}.main,.on{color:white;background:var(--a)}.light,.qty button,.unit button{color:#222;background:#ebebeb}.edge{border:2px solid var(--a)}.entry{position:relative;gap:6px}.entry svg{height:205px;width:100%}.sold{opacity:.58}.sold:after{content:'품절';background:#221f1d;color:#fff;padding:16px 35px;position:absolute}.veil{position:absolute;inset:0;background:#131019a6;display:grid;place-items:center}.box{width:922px;background:white;color:#28231d;padding:49px;gap:35px}.box button,.pick button{min-height:107px}.pick .on{box-shadow:inset 0 0 0 4px #ffffffa6;border:2px solid var(--a)}.unit{padding:15px 18px;font-size:30px;color:#232323;background:white;border-bottom:1px solid #ddd;gap:10px;min-height:135px}.tabs button{min-height:102px}
+body{background:#e4e6de;color:#19281e}.welcome{background:#ffe071;gap:35px;padding:66px}.welcome h1{font-size:121px;color:var(--a)}.welcome button{height:182px;font-size:54px}.name{padding:29px 42px;background:var(--a);color:white}.name button{max-width:216px;color:#22352a}.name h2{font-size:65px}.tabs{display:flex;gap:4px}.tabs button{flex:1;height:126px;font-size:45px}.tabs .on{background:#f9cf4c;color:#243525}.grid{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:13px;padding:18px}.entry{font-size:38px;gap:0}.entry svg{height:188px}.entry b{color:#ac2c10}.tray{height:430px;background:#fff;padding:14px 24px}.tray h2{font-size:39px}.foot{padding:27px 34px;background:#1b3021;color:white;font-size:39px}.foot button{background:#ffda45;color:#172d20;max-width:485px;height:123px;font-size:47px}.box button{font-size:40px}.box{border-top:19px solid var(--a)}.pay{gap:49px;background:white;padding:70px 50px}.pay button{min-height:142px;font-size:46px}.pay h1{color:var(--a)}
+</style><body><main></main><script>
+const [brand,font,palette,catalog,vol,word,ad]=["든든도시락","Do Hyeon",["#175a37","#285837","#31622f","#205341"],{"도시락":"제육도시락/65/-/box/b7320e 소불고기도시락/78/-/box/803e1c 치킨마요도시락/59/-/box/d38232 참치마요도시락/57/-/box/c89370 돈까스도시락/72/-/box/a95a11 간장치킨도시락/69/-/box/9a4d26","반찬":"닭강정_소/39/-/fry/ab3919 감자고로케/29/-/fry/bc661e 새우튀김_2개/34/-/fry/e09536 고기만두_4개/35/-/dumpling/f7e8b6","음료":"레몬차/29/ts/iced/f3c330 유자차/29/ts/cup/eca41b 매실차/27/ts/iced/d6ad48 복숭아홍차/28/ts/iced/d17c23 아메리카노/20/t/cup/5a240f 카페라떼/29/t/cup/c58856"},[["M","보통",0],["L","대용량",500]],["따뜻하게","차갑게","반찬 한 가지 추가할까요?","추가 주문","그대로 주문","계속 주문하실 건가요?","예","아니오","반찬은 당일 재료에 따라 바뀔 수 있습니다.","확인"]]
+const seed=Number(new URLSearchParams(location.search).get('seed')||1),accent=palette[Math.abs(seed)%palette.length]
+document.body.style.setProperty('--a',accent)
+let rand=seed>>>0
+function random(){rand=(Math.imul(1664525,rand)+1013904223)>>>0;return rand/4294967296}
+const items=[],art={},cats=Object.keys(catalog)
+cats.forEach((cat,i)=>{
+ let rows=catalog[cat].split(' ').map((r,j)=>{
+ let [name,p,f,kind,color]=r.split('/'),id='p'+i+'m'+j;art[id]=[kind,'#'+color];name=name.replaceAll('_',' ')
+ return {id,name,base:name.replace(/^(아이스 |핫 )/,''),cat,price:(Number(p)+Math.floor(random()*3))*100,temps:f.includes('t')?['HOT','ICE']:[],fixedTemp:f.includes('i')?'ICE':f.includes('h')?'HOT':null,sizes:f.includes('s')?vol.map(([key,label,add])=>({key,label,add})):[],soldout:false}
+ })
+ for(let j=rows.length-1;j>0;j--){let k=Math.floor(random()*(j+1));[rows[j],rows[k]]=[rows[k],rows[j]]}
+ items.push(...rows)
+})
+function kioskMenu(){return items}
+let s,cat,step,pos,part,note,frame=0
+function reset(){s={screen:'start',modal:null,togo:null,sel:null,cart:[],method:null,done:false};cat=cats[0];step=pos=part=0;note=''}
+reset()
+const total=()=>s.cart.reduce((n,m)=>n+m.qty*m.price,0),count=()=>s.cart.reduce((n,m)=>n+m.qty,0)
+function kioskState(){return {...s,total:total()}}
+window.hasAd=!!ad
+function tickAd(n){if(ad){frame=n%6;draw()}}
+function triggerPopup(k){if(!s.done){s.modal=k;draw()}}
+const visible=()=>items.filter(x=>x.cat===cat).slice(pos*limit,(pos+1)*limit)
+function mutate(k,n){
+ if(s.modal||s.screen!=='menu')return false
+ let list=visible().filter(m=>!m.soldout),i=Math.abs(n)%list.length,m=list[i]
+ if(!m)return false
+ if(k==='swap'){if(list.length<2)return false;let a=items.indexOf(m),b=items.indexOf(list[(i+1)%list.length]);[items[a],items[b]]=[items[b],items[a]]}
+ else if(k==='price')m.price+=m.price%1000===900?-100:100
+ else if(k==='soldout')m.soldout=true;else return false
+ draw();return true
+}
+const won=x=>x.toLocaleString('ko-KR')+'원',d=(c,...x)=>'<div class="'+c+'">'+x.join('')+'</div>',h=(...x)=>d('row',...x),v=(...x)=>d('col',...x)
+const b=(g,t,c='')=>'<button class="'+c+'" data-gt="'+g+'">'+t+'</button>',big=t=>'<h1>'+t+'</h1>',med=t=>'<h2>'+t+'</h2>',sm=t=>'<small>'+t+'</small>',bold=t=>'<b>'+t+'</b>'
+const panel=(...x)=>d('veil',d('box',...x)),tabs=()=>d('tabs',...cats.map(x=>b('cat:'+x,x,x===cat?'on':''))),grid=()=>d('grid',...visible().map(m=>m.soldout?d('entry sold',tile(m)):b('item:'+m.id,tile(m),'entry')))
+const current=()=>items.find(m=>m.id===s.sel.id),unit=()=>current().price+(current().sizes.find(x=>x.key===s.sel.size)?.add||0)
+function pick(k,t,dir='row'){
+ let a=k==='temp'?current().temps.map((key,i)=>({key,label:word[i]})):current().sizes
+ return a.length?v(bold(t),d('pick '+dir,...a.map(x=>b('opt:'+k+'='+x.key,x.label+(x.add?sm(' +'+won(x.add)):''),s.sel[k]===x.key?'on':'edge')))):''
+}
+function other(t,a,def=0){return v(t,h(...a.map((o,i)=>b('opt:other='+o,o,s.sel.other===o||(!s.sel.other&&def===i)?'on':'edge'))))}
+const qty=()=>d('qty',b('dec:q','−'),s.sel.qty,b('inc:q','＋')),add=t=>b('add:cart',t+'　'+won(unit()*s.sel.qty),'main'),cancel=t=>b('close:options',t,'light')
+function receipt(n=4,edit=true){
+ return d('orders',...s.cart.slice(part*n,(part+1)*n).map((m,i)=>{let j=i+part*n;return d('unit',d('grow',m.base+'<br>'+sm([m.temp,m.size,m.extra].filter(Boolean).join(' · '))),edit?b('dec:'+j,'−')+m.qty+b('inc:'+j,'＋'):m.qty+'개',bold(won(m.price*m.qty)),edit?b('remove:'+j,'삭제'):'')}),s.cart.length>n?h(part?b('other:prior','이전','light'):'',part+1+' / '+Math.ceil(s.cart.length/n),(part+1)*n<s.cart.length?b('other:more','다음','light'):''):'')
+}
+const deal=()=>items.filter(x=>!x.soldout&&!x.temps.length&&!x.fixedTemp&&!x.sizes.length).sort((x,y)=>x.price-y.price)[0]
+function modal(){
+ let [,,promo,yes,no,wait,stay,stop,msg,ok]=word,m=deal()
+ if(s.modal==='promo'&&m)return panel(med(promo),d('row center',pic(m,303),m.name+' '+won(m.price)),h(b('close:popup',no,'light'),b('other:accept',yes,'main')))
+ if(s.modal==='timeout')return panel(med(wait),h(b('other:stop',stop,'light'),b('close:popup',stay,'main')))
+ return panel(med(msg),b('close:popup',ok,'main'))
+}
+function go(screen){s.screen=screen;part=step=0}
+function put(m,temp=null,size=null,qty=1,price=m.price,extra=''){s.cart.push({base:m.base,temp,size,qty,price,extra});part=0}
+function tap(g){
+ let [r,t]=g.split(':'),[key,val]=t.split('=')
+ if(g==='nav:home'||g==='other:stop')reset()
+ else if(g==='close:popup')s.modal=null
+ else if(g==='other:accept'){put(deal());s.modal=null}
+ else if(r==='start'){if(t==='any')step++;else{s.togo=t;go('menu')}}
+ else if(r==='cat'){cat=t;pos=0}
+ else if(r==='nav')pos+=t==='next'?1:-1
+ else if(r==='item'){let m=items.find(x=>x.id===t);s.sel={id:t,temp:m.fixedTemp||m.temps[def]||null,size:m.sizes[0]?.key||null,qty:1,other:''};go('options')}
+ else if(r==='opt')s.sel[key]=val
+ else if(g==='close:options'){s.sel=null;go('menu')}
+ else if(r==='add'){put(current(),s.sel.temp,s.sel.size,s.sel.qty,unit(),s.sel.other);s.sel=null;go(after)}
+ else if(r==='inc'||r==='dec'){let m=t==='q'?s.sel:s.cart[+t];m.qty=Math.max(1,Math.min(99,m.qty+(r==='inc'?1:-1)))}
+ else if(r==='remove'){s.cart.splice(+t,1);part=0;if(!count())go('menu')}
+ else if(g==='other:prior')part--
+ else if(g==='other:more')part++
+ else if(r==='cart')go('cart')
+ else if(r==='pay')go('pay')
+ else if(r==='back')go(t)
+ else if(r==='method'){s.method=t;s.done=true;go('done')}
+ else action(g)
+ draw()
+}
+function draw(){document.querySelector('main').innerHTML=views[s.screen]()+(s.modal?modal():'')}
+document.addEventListener('click',e=>{let a=e.target.closest('[data-gt]');if(a&&(!s.modal||a.closest('main>.veil:last-child')))tap(a.dataset.gt)})
+function pic(m,w=222){
+ const [shape,c]=art[m.id],o=(x,y,a,b,f)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+a+'" ry="'+b+'" fill="'+f+'"/>',r=(x,y,a,b,k,f)=>'<rect x="'+x+'" y="'+y+'" width="'+a+'" height="'+b+'" rx="'+k+'" fill="'+f+'"/>',p=(a,c)=>'<path d="'+a+'" fill="'+c+'"/>',rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+ let a=o(125,181,104,13,'#28190e23')
+ if(shape==='cup')a+=o(194,93,43,42,'#cfbea5')+o(194,93,29,27,'#fff')+p('M28 53H198Q196 176 131 176H96Q28 176 28 53','#e8ddcb')+o(113,53,85,32,'#fff8e8')+o(113,54,74,25,c)+rep(4,i=>o(113,47+i*5,35-i*6,3,'#ffeaca'))
+ else if(shape==='iced'||shape==='juice')a+=r(146,2,11,78,4,'#46322c')+p('M53 39H197L182 172Q125 188 68 172Z','#c7d4d8')+p('M60 43H190L176 167Q125 182 74 167Z',c)+o(125,42,65,15,c)+rep(5,i=>r(67+i*23,34+i%2*13,24,23,5,'#ffffff77'))+r(83,89,84,47,4,'#fff7de')+o(125,112,17,17,accent)+(shape==='juice'?o(181,42,28,28,'#ffb525')+o(181,42,22,22,'#ffdc72'):'')
+ else if(shape==='cookie')a+=rep(3,i=>o(62+i*62,111-i%2*42,59,57,c)+rep(15,j=>o(62+i*62+Math.cos(j*2.4)*12*Math.sqrt(j),111-i%2*42+Math.sin(j*2.4)*12*Math.sqrt(j),6,5,'#6a331a')))
+ else if(shape==='dumpling')a+=o(125,113,122,77,'#946038')+o(125,98,122,78,'#e9b772')+o(125,97,114,68,'#a76a37')+rep(6,i=>{let x=55+i%3*69,y=74+Math.floor(i/3)*53;return o(x,y,36,28,c)+p('M'+(x-30)+' '+(y-9)+'q30 -47 60 0Z',c)+rep(5,k=>o(x-19+k*10,y-16,3,7,'#82501c40'))})
+ else if(shape==='cake')a+=o(125,149,115,34,'#eee4d9')+p('M36 63L158 31L210 79V156L36 133Z',c)+p('M36 63L158 31L210 79Z','#ffeed2')+p('M36 99L210 115V125L36 110Z','#fff2d9')+o(147,51,28,17,'#fff')+o(150,34,15,16,'#cf392b')
+ else if(shape==='mac')a+=rep(3,i=>{let x=9+i*74,y=62-(i%2)*33;return r(x,y+37,83,39,19,c)+r(x+3,y+28,77,20,10,'#fff3ca')+r(x,y,83,37,20,c)+o(x+41,y+10,24,5,'#ffffff43')})
+ else if(shape==='box')a+=r(3,18,244,164,25,'#28231f')+r(12,27,128,146,17,'#fff1cf')+r(146,27,92,68,17,'#94bf52')+r(146,102,92,70,17,'#e9a933')+rep(15,i=>r(23+i*29%79,48+i*47%102,32,15,7,c))+rep(9,i=>o(28+i*39%98,78+i*13%40,5,3,'#427133'))+o(183,57,24,20,'#fff')+o(183,57,12,12,'#ffae1a')
+ else if(shape==='toast')a+=r(29,47,194,131,25,'#a2591a')+r(20,102,208,56,15,c)+r(12,114,222,18,9,'#fece3b')+rep(7,i=>o(29+i*32,102+i%2*8,19,12,'#639334'))+p('M15 29H229V109L18 90Z','#b97429')+p('M24 36H218V98L24 84Z','#efb856')+rep(4,i=>r(49+i*41,42,9,38,3,'#d99339'))
+ else if(shape==='churro')a+=p('M19 84H231L206 179H44Z',accent)+rep(5,i=>r(30+i*39,12+i%2*16,34,136,14,c)+rep(3,k=>r(34+i*39+k*10,22+i%2*16,4,109,2,'#f6be6f')))+p('M27 112H224L206 179H44Z',accent)+o(125,146,40,21,'#fff6d9')
+ else if(shape==='juk')a+=o(125,110,120,81,'#cbb9a6')+o(125,95,120,80,'#fffcf5')+o(125,95,108,70,c)+rep(55,i=>o(125+Math.cos(i*2.4)*12*Math.sqrt(i),95+Math.sin(i*2.4)*8*Math.sqrt(i),6,3,'#fff6d17a'))+rep(14,i=>r(85+i*19%64,71+i*13%40,17,6,3,['#476026','#643d21','#d97a2b'][i%3]))+o(125,93,15,13,'#ffb720')
+ else a+=rep(3,i=>r(12+i*74,42+i%2*23,79,106,31,c)+rep(14,j=>o(22+i*74+j*17%59,58+i%2*23+j*31%76,5,3,'#ffe09c')))
+ return '<svg width="'+w+'" height="'+w*.8+'" viewBox="0 0 250 200">'+a+'</svg>'
+}
+const limit=6,def=0,after='menu'
+function tile(m){return pic(m)+m.name+bold(won(m.price))}
+function action(g){if(s.screen==='menu')go('extra');else{if(g==='other:side')put(deal());go('pay')}}
+const views={
+start:()=>d('welcome fill col center',big(brand),pic(items[1],775),med('오늘 한 끼도 든든하게!'),h(b('start:togo','포장 주문','main'),b('start:here','매장 식사'))),
+menu:()=>d('name row',med(brand),s.togo==='here'?'매장용':'포장용',b('nav:home','주문 초기화'))+tabs()+grid()+d('tray',med('고른 메뉴'),count()?receipt(2):sm('원하는 도시락을 눌러 주세요.'))+d('foot row','총 '+count()+'개  '+won(total()),count()?b('next:step','주문 진행'):''),
+options:()=>{let m=current();return views.menu()+panel(med(m.name),d('row center',pic(m,337)),m.cat==='도시락'?other('밥 양을 선택하세요',['적게','보통','많이'],1):pick('temp','온도 선택')+pick('size','컵 크기'),h('개수',qty()),h(cancel('닫기'),add('주문에 넣기')))},
+extra:()=>d('pay fill col center',big('추가 반찬 추천'),pic(deal(),495),med(deal().name+' '+won(deal().price)),b('other:side','함께 주문하기','main'),b('next:step','추가하지 않고 결제','edge'),b('back:menu','이전','light')),
+pay:()=>d('pay fill col',med('최종 결제금액'),big(won(total())),d('fill',receipt(4,false)),h(b('method:card','카드 결제','main'),b('method:pay','간편결제','edge')),b('back:menu','주문 변경','light')),
+done:()=>d('welcome fill col center',med('주문이 접수되었습니다'),big('번호 '+(seed+69)),b('nav:home','종료','main'))
+}
+draw()</script></body></html>

@@ -1,0 +1,24 @@
+astra_1.html|1|0|order|1.2|0|nolive OK finish payment screen wrong 0 late200 [] t 43.5 real 43.5  bad 0 replay 
+astra_1.html|1|2|order|1.2|0|nolive OK finish payment screen wrong 0 late200 [] t 50.4 real 50.2  bad 0 replay 
+astra_2.html|1|0|order|1.2|0|nolive OK finish payment screen wrong 0 late200 [] t 96.7 real 78.1  bad 0 replay 
+astra_2.html|1|2|order|1.2|0|nolive OK finish payment screen wrong 0 late200 [] t 96.9 real 76.7  bad 0 replay 
+astra_3.html|1|0|order|1.2|0|nolive OK finish payment screen wrong 0 late200 [] t 63.5 real 50.1  bad 0 replay 
+astra_3.html|1|2|order|1.2|0|nolive OK finish payment screen wrong 0 late200 [] t 72.1 real 55.7  bad 0 replay 
+astra_4.html|1|0|order|1.2|0|nolive no lost item not found wrong 2 late200 [] t 104.9 real 92.5  bad 4 replay 
+astra_4.html|1|2|order|1.2|0|nolive no lost item not found wrong 2 late200 [] t 120.1 real 106.8  bad 4 replay 
+fable_1.html|1|0|order|1.2|0|nolive OK finish payment screen wrong 0 late200 [] t 50.2 real 52.6  bad 0 replay 
+fable_1.html|1|2|order|1.2|0|nolive no lost item not found wrong 0 late200 [(3.41, 'promo')] t 152.2 real 164.8  bad 1 replay 
+fable_2.html|1|0|order|1.2|0|nolive OK finish payment screen wrong 0 late200 [] t 75.4 real 73.1  bad 2 replay 
+fable_2.html|1|2|order|1.2|0|nolive no lost item not found wrong 1 late200 [] t 113.3 real 103.1  bad 7 replay 
+fable_3.html|1|0|order|1.2|0|nolive OK finish payment screen wrong 1 late200 [] t 100.3 real 93.8  bad 2 replay 
+fable_3.html|1|2|order|1.2|0|nolive OK finish payment screen wrong 1 late200 [] t 123.8 real 116.1  bad 1 replay 
+fable_4.html|1|0|order|1.2|0|nolive OK finish payment screen wrong 0 late200 [] t 64.1 real 55.8  bad 0 replay 
+fable_4.html|1|2|order|1.2|0|nolive OK finish payment screen wrong 0 late200 [] t 69.5 real 60.2  bad 0 replay 
+neon_1.html|1|0|order|1.2|0|nolive OK finish payment screen wrong 0 late200 [] t 76.3 real 71.6  bad 1 replay 
+neon_1.html|1|2|order|1.2|0|nolive no lost same press repeated wrong 0 late200 [(1.56, 'promo')] t 48.7 real 47.8  bad 3 replay 
+neon_2.html|1|0|order|1.2|0|nolive no mismatch 온도가 다릅니다 wrong 2 late200 [] t 153.6 real 126.3  bad 3 replay 
+neon_2.html|1|2|order|1.2|0|nolive no lost same press repeated wrong 0 late200 [] t 86.5 real 73.3  bad 3 replay 
+neon_3.html|1|0|order|1.2|0|nolive no lost no way to pay wrong 2 late200 [] t 59.6 real 55.5  bad 2 replay 
+neon_3.html|1|2|order|1.2|0|nolive no lost no way to pay wrong 0 late200 [] t 70.2 real 65.6  bad 0 replay 
+neon_4.html|1|0|order|1.2|0|nolive OK finish payment screen wrong 1 late200 [] t 93.0 real 75.5  bad 2 replay 
+neon_4.html|1|2|order|1.2|0|nolive no lost size not offered wrong 0 late200 [(9.6, 'promo')] t 36.2 real 30.4  bad 1 replay 

@@ -1,0 +1,2 @@
+# First contact 6 and 7 (practice, not evidence)
+24 new kiosks from the same three writers with the same brief as the sealed pages. Fixed before any of them was run: numbers 37 to 40 are run now with the current code (first contact 6), then opened and used for repairs. Numbers 41 to 44 stay closed until those repairs are finished and are then run once (first contact 7). 8 orders each, page seed 1, asking on, page reader and planner only (no camera, no hand).

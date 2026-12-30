@@ -1,0 +1,18 @@
+astra_41 [8, 8, 0] 55
+   astra_42 0 FAIL 복숭아홍차 HOT M togo None <lost none of the choices > |  | last [('cat', '과일차', 'cat:과일차'), ('cat', '생과일주스', 'cat:생과일주스'), ('cat', '디저트', 'cat:디저트'), ('ASK', '과일차 / 총 0개 0원 / 망고케이크', None)] menu None []
+   astra_42 1 FAIL 레몬홍차 HOT M togo ('promo', 3) <lost none of the choices > |  | last [('cat', '과일차', 'cat:과일차'), ('cat', '생과일주스', 'cat:생과일주스'), ('cat', '디저트', 'cat:디저트'), ('ASK', '과일차 / 총 0개 0원 / 망고케이크', None)] menu None []
+   astra_42 4 FAIL 복숭아홍차 HOT L here None <lost none of the choices > |  | last [('cat', '과일차', 'cat:과일차'), ('cat', '생과일주스', 'cat:생과일주스'), ('cat', '디저트', 'cat:디저트'), ('ASK', '과일차 / 총 0개 0원 / 망고케이크', None)] menu None []
+   astra_42 6 FAIL 청포도주스 None S togo ('timeout', 4) <lost none of the choices > | [('decline', '그만 보기', 'other:stop')] | last [('cat', '생과일주스', 'cat:생과일주스'), ('cat', '과일차', 'cat:과일차'), ('cat', '디저트', 'cat:디저트'), ('ASK', '생과일주스 / 총 0개 0원 / 망고케이크', None)] menu None []
+   astra_42 7 FAIL 레몬차 ICE L here ('notice', 5) <lost none of the choices > |  | last [('dismiss', '확인했어요', 'close:popup'), ('cat', '생과일주스', 'cat:생과일주스'), ('cat', '디저트', 'cat:디저트'), ('ASK', '과일차 / 총 0개 0원 / 망고케이크', None)] menu None []
+astra_42 [3, 8, 1] 116
+   astra_43 2 FAIL 카페라떼 ICE L here ('timeout', 4) <unverified basket not confirmed > |  | last [('size', '라지 L +600원', 'opt:size=L'), ('add', '담기', 'add:cart'), ('pay', '주문 확정', 'next:step'), ('skip offer', '건너뛰고 결제', 'next:step')] pay None [{'base': '카페라떼', 'temp': 'ICE', 'size': 'L', 'qty': 1, 'price': 4000, 'extra': ''}]
+   astra_43 3 ok-but-wrong 초코라떼 ICE M togo ('notice', 5) <finish payment screen > | [('temp', '얼음 넣어 자갑게', None)] | last [('size', '기본M', 'opt:size=M'), ('add', '담기', 'add:cart'), ('pay', '주문 확정', 'next:step'), ('skip offer', '건너뛰고 결제', 'next:step')] pay None [{'base': '초코라떼', 'temp': 'ICE', 'size': 'M', 'qty': 1, 'price': 3900, 'extra': ''}]
+   astra_43 7 ok-but-wrong 초코라떼 ICE M here ('notice', 5) <finish payment screen > | [('temp', '얼음 넣어 자갑게', None)] | last [('size', '기본M', 'opt:size=M'), ('add', '담기', 'add:cart'), ('pay', '주문 확정', 'next:step'), ('skip offer', '건너뛰고 결제', 'next:step')] pay None [{'base': '초코라떼', 'temp': 'ICE', 'size': 'M', 'qty': 1, 'price': 3900, 'extra': ''}]
+astra_43 [7, 8, 2] 189
+astra_44 [8, 8, 0] 273
+   fable_41 1 FAIL 핫초코 HOT L here ('promo', 3) <press pay 결제하기> |  | last [('size', '라지L', 'opt:size=L'), ('add', '장바구니 담기', 'add:cart'), ('cart', '장바구니 보기', 'cart:open'), ('pay', '결제하기', 'pay:go')] pay None [{'base': '핫초코', 'temp': 'HOT', 'size': 'L', 'qty': 1, 'price': 5700}]
+fable_41 [7, 8, 0] 357
+   fable_43 0 FAIL 얼음 컵 None None togo None <lost none of the choices > | [('asked', '포장·담은 것 0개 0원', None)] | last [('cat', '식사', 'cat:식사'), ('ASK', '아래에서 메뉴를 누르면 여기에 담깁니다. / 포장·담은 것 0개 0원 / 음료 간식 식사 빙수·아이스', '포장·담은 것 0개 0원'), ('asked', '포장·담은 것 0개 0원', None), ('ASK', '앞 장 / 뒷장 / 김치볶음밥', None)] menu None []
+   fable_43 1 FAIL 대추차 HOT None togo ('promo', 3) <lost none of the choices > | [('asked', '포장·담은 것 0개 0원', None)] | last [('cat', '식사', 'cat:식사'), ('ASK', '아래에서 메뉴를 누르면 여기에 담깁니다. / 포장·담은 것 0개 0원 / 음료 간식 식사 빙수·아이스', '포장·담은 것 0개 0원'), ('asked', '포장·담은 것 0개 0원', None), ('ASK', '앞 장 / 뒷장 / 김치볶음밥', None)] menu None []
+fable_43 [6, 8, 2] 414
+TOTAL [39, 48, 5]

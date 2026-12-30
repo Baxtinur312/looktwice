@@ -1,0 +1,48 @@
+astra_01.html|1|0|order|1.2|0|full OK finish payment screen wrong 0 late200 [] t 82.1 real 88.4  bad 0 replay 
+astra_01.html|1|2|order|1.2|0|full OK finish payment screen wrong 0 late200 [] t 74.4 real 82.6  bad 0 replay 
+astra_04.html|1|0|order|1.2|0|full OK finish payment screen wrong 0 late200 [] t 69.3 real 73.6  bad 0 replay 
+astra_04.html|1|2|order|1.2|0|full OK finish payment screen wrong 0 late200 [] t 79.6 real 81.2  bad 0 replay 
+astra_05.html|1|0|order|1.2|0|full no lost none of the choices wrong 0 late200 [] t 10.3 real 7.2  bad 0 replay 
+astra_05.html|1|2|order|1.2|0|full no lost none of the choices wrong 0 late200 [] t 10.4 real 6.5  bad 0 replay 
+astra_06.html|1|0|order|1.2|0|full OK finish payment screen wrong 0 late200 [] t 82.8 real 86.5  bad 1 replay 
+astra_06.html|1|2|order|1.2|0|full OK finish payment screen wrong 0 late200 [] t 99.5 real 97.3  bad 1 replay 
+astra_08.html|1|0|order|1.2|0|full OK finish payment screen wrong 0 late200 [] t 85.1 real 82.6  bad 1 replay 
+astra_08.html|1|2|order|1.2|0|full OK finish payment screen wrong 0 late200 [] t 80.1 real 78.3  bad 0 replay 
+astra_10.html|1|0|order|1.2|0|full OK finish payment screen wrong 0 late200 [] t 55.0 real 59.5  bad 0 replay 
+astra_10.html|1|2|order|1.2|0|full OK finish payment screen wrong 0 late200 [] t 62.4 real 66.6  bad 0 replay 
+astra_11.html|1|0|order|1.2|0|full OK finish payment screen wrong 0 late200 [] t 53.8 real 51.2  bad 0 replay 
+astra_11.html|1|2|order|1.2|0|full OK finish payment screen wrong 0 late200 [] t 61.6 real 60.0  bad 0 replay 
+astra_12.html|1|0|order|1.2|0|full no lost none of the choices wrong 0 late200 [] t 144.7 real 148.5  bad 3 replay 
+astra_12.html|1|2|order|1.2|0|full no lost none of the choices wrong 0 late200 [] t 130.6 real 123.4  bad 3 replay 
+fable_01.html|1|0|order|1.2|0|full OK finish payment screen wrong 0 late200 [] t 71.1 real 91.2  bad 0 replay 
+fable_01.html|1|2|order|1.2|0|full OK finish payment screen wrong 0 late200 [] t 101.5 real 124.0  bad 0 replay 
+fable_02.html|1|0|order|1.2|0|full OK finish payment screen wrong 0 late200 [] t 49.7 real 54.9  bad 0 replay 
+fable_02.html|1|2|order|1.2|0|full OK finish payment screen wrong 0 late200 [] t 64.2 real 66.8  bad 0 replay 
+fable_05.html|1|0|order|1.2|0|full OK finish payment screen wrong 0 late200 [] t 30.7 real 35.6  bad 0 replay 
+fable_05.html|1|2|order|1.2|0|full OK finish payment screen wrong 0 late200 [] t 63.9 real 62.8  bad 0 replay 
+fable_06.html|1|0|order|1.2|0|full OK finish payment screen wrong 0 late200 [] t 71.4 real 84.2  bad 0 replay 
+fable_06.html|1|2|order|1.2|0|full OK finish payment screen wrong 0 late200 [] t 123.6 real 150.7  bad 0 replay 
+fable_08.html|1|0|order|1.2|0|full no unverified basket not confirmed wrong 0 late200 [] t 71.7 real 83.4  bad 0 replay 
+fable_08.html|1|2|order|1.2|0|full OK finish payment screen wrong 0 late200 [] t 64.3 real 77.7  bad 0 replay 
+fable_09.html|1|0|order|1.2|0|full OK finish payment screen wrong 0 late200 [] t 54.6 real 57.3  bad 0 replay 
+fable_09.html|1|2|order|1.2|0|full OK finish payment screen wrong 0 late200 [] t 105.8 real 129.0  bad 0 replay 
+fable_10.html|1|0|order|1.2|0|full OK finish payment screen wrong 0 late200 [] t 47.9 real 46.5  bad 0 replay 
+fable_10.html|1|2|order|1.2|0|full OK finish payment screen wrong 0 late200 [] t 41.0 real 43.2  bad 0 replay 
+fable_11.html|1|0|order|1.2|0|full OK finish payment screen wrong 0 late200 [] t 212.7 real 224.5  bad 4 replay 
+fable_11.html|1|2|order|1.2|0|full OK finish payment screen wrong 0 late200 [] t 234.9 real 245.9  bad 5 replay 
+neon_02.html|1|0|order|1.2|0|full OK finish payment screen wrong 0 late200 [] t 174.7 real 185.5  bad 2 replay 
+neon_02.html|1|2|order|1.2|0|full OK finish payment screen wrong 0 late200 [] t 97.1 real 99.9  bad 0 replay 
+neon_03.html|1|0|order|1.2|0|full OK finish payment screen wrong 0 late200 [] t 79.0 real 87.6  bad 0 replay 
+neon_03.html|1|2|order|1.2|0|full OK finish payment screen wrong 0 late200 [] t 86.1 real 92.3  bad 0 replay 
+neon_05.html|1|0|order|1.2|0|full no lost size not offered wrong 0 late200 [] t 57.3 real 63.1  bad 0 replay 
+neon_05.html|1|2|order|1.2|0|full OK finish payment screen wrong 0 late200 [] t 76.8 real 80.3  bad 0 replay 
+neon_07.html|1|0|order|1.2|0|full OK finish payment screen wrong 0 late200 [] t 174.6 real 218.8  bad 0 replay 
+neon_07.html|1|2|order|1.2|0|full no lost none of the choices wrong 0 late200 [] t 158.1 real 161.4  bad 0 replay 
+neon_08.html|1|0|order|1.2|0|full no lost none of the choices wrong 0 late200 [] t 106.2 real 103.3  bad 1 replay 
+neon_08.html|1|2|order|1.2|0|full OK finish payment screen wrong 0 late200 [] t 83.3 real 87.4  bad 0 replay 
+neon_09.html|1|0|order|1.2|0|full OK finish payment screen wrong 0 late200 [] t 61.4 real 63.1  bad 0 replay 
+neon_09.html|1|2|order|1.2|0|full OK finish payment screen wrong 0 late200 [] t 73.9 real 77.4  bad 0 replay 
+neon_11.html|1|0|order|1.2|0|full OK finish payment screen wrong 0 late200 [] t 62.5 real 63.4  bad 0 replay 
+neon_11.html|1|2|order|1.2|0|full OK finish payment screen wrong 0 late200 [] t 82.7 real 84.8  bad 0 replay 
+neon_12.html|1|0|order|1.2|0|full no unverified eat-in or take-away not chosen wrong 0 late200 [] t 60.5 real 62.3  bad 0 replay 
+neon_12.html|1|2|order|1.2|0|full no unverified eat-in or take-away not chosen wrong 0 late200 [] t 76.9 real 80.3  bad 0 replay 

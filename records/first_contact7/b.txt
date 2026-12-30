@@ -1,0 +1,18 @@
+fable_42 [8, 8, 0] 53
+   fable_44 0 FAIL 답례 떡 한 개 None None togo None <lost none of the choices > | [('cat', '인절미', 'item:t1'), ('cat', '볶은 콩고물을 듬뿐', 'item:t1')] | last [('decline', '닫기', 'close:options'), ('cat', '볶은 콩고물을 듬뿐', 'item:t1'), ('decline', '닫기', 'close:options'), ('ASK', '선물·세트 / 떡방아 / 차', None)] menu None []
+   fable_44 1 FAIL 생강차 ICE M togo ('promo', 3) <lost none of the choices > | [('cat', '인절미', 'item:t1'), ('cat', '볶은 콩고물을 듬뿐', 'item:t1')] | last [('ASK', '차 / 선물·세트 / 떡방아', '차'), ('asked', '차', 'cat:차'), ('page', '뒤로', 'nav:next'), ('ASK', '차게만 드려요 / 대추차 / 앞으로', None)] menu None []
+   fable_44 2 FAIL 미숫가루 HOT M togo ('timeout', 4) <lost none of the choices > | [('cat', '인절미', 'item:t1'), ('cat', '볶은 콩고물을 듬뿐', 'item:t1')] | last [('keep', '계속 고르기', 'close:popup'), ('cat', '볶은 콩고물을 듬뿐', 'item:t1'), ('decline', '닫기', 'close:options'), ('ASK', '선물·세트 / 떡방아 / 차', None)] menu None []
+   fable_44 3 FAIL 생강차 ICE L here ('notice', 5) <lost none of the choices > | [('cat', '인절미', 'item:t1'), ('cat', '볶은 콩고물을 듬뿐', 'item:t1')] | last [('ASK', '차 / 선물·세트 / 떡방아', '차'), ('asked', '차', 'cat:차'), ('page', '뒤로', 'nav:next'), ('ASK', '차게만 드려요 / 대추차 / 앞으로', None)] menu None []
+   fable_44 4 FAIL 꿀떡 None S here None <lost none of the choices > | [('cat', '인절미', 'item:t1'), ('cat', '볶은 콩고물을 듬뿐', 'item:t1')] | last [('decline', '닫기', 'close:options'), ('cat', '볶은 콩고물을 듬뿐', 'item:t1'), ('decline', '닫기', 'close:options'), ('ASK', '선물·세트 / 떡방아 / 차', None)] menu None []
+   fable_44 5 FAIL 쑥 절편 None M togo ('promo', 3) <lost none of the choices > | [('cat', '인절미', 'item:t1'), ('cat', '볶은 콩고물을 듬뿐', 'item:t1')] | last [('decline', '닫기', 'close:options'), ('cat', '볶은 콩고물을 듬뿐', 'item:t1'), ('decline', '닫기', 'close:options'), ('ASK', '선물·세트 / 떡방아 / 차', None)] menu None []
+   fable_44 6 FAIL 식혜 ICE M here ('timeout', 4) <lost none of the choices > | [('cat', '인절미', 'item:t1'), ('cat', '볶은 콩고물을 듬뿐', 'item:t1')] | last [('ASK', '선물·세트 / 떡방아 / 차', '차'), ('asked', '차', 'cat:차'), ('page', '뒤로', 'nav:next'), ('ASK', '차게만 드려요 / 앞으로 / 뒤로', None)] menu None []
+   fable_44 7 FAIL 미숫가루 ICE M here ('notice', 5) <lost none of the choices > | [('cat', '인절미', 'item:t1'), ('cat', '볶은 콩고물을 듬뿐', 'item:t1')] | last [('cat', '볶은 콩고물을 듬뿐', 'item:t1'), ('dismiss', '알겠습니다', 'close:popup'), ('decline', '닫기', 'close:options'), ('ASK', '선물·세트 / 떡방아 / 차', None)] menu None []
+fable_44 [0, 8, 16] 103
+neon_41 [8, 8, 0] 156
+neon_42 [8, 8, 0] 241
+   neon_43 1 FAIL 청포도 에이드 ICE None here ('promo', 3) <mismatch 금액이 다릅니다 > | [('add', '베이글 추가', 'other:accept_promo'), ('pay', '바로 결제하기', 'pay:go')] | last [('cat', '티-에이드', 'cat:티·에이드'), ('item', 'ICE 청포도에이드', 'item:te_lim'), ('add', '베이글 추가', 'other:accept_promo'), ('pay', '바로 결제하기', 'pay:go')] pay None [{'base': '청포도 에이드', 'temp': 'ICE', 'size': None, 'qty': 1, 'price': 4600}, {'base': '블루베리 크림치즈 베이글', 'temp': None, 'size': None, 'qty': 1, 'price': 4700}]
+   neon_43 5 FAIL 아메리카노 HOT M togo ('promo', 3) <lost none of the choices > |  | last [('togo', '포장 주문 테이크아웃 전용', 'start:togo'), ('cat', '커피', 'cat:커피'), ('item', '아메리카노', 'item:cf_amer'), ('ASK', '베이글 추가 / 닫기', None)] options promo []
+neon_43 [6, 8, 2] 304
+   neon_44 2 FAIL 뉴욕 페퍼로니 슬라이스 HOT M togo ('timeout', 4) <lost none of the choices > |  | last [('size', '1조각(M) 기본', 'opt:size=M'), ('ASK', '뉴욕 페퍼로니 슬라이스 / 주문에 추가·5,000원 / 1조각(M) 기본', '1조각(M) 기본'), ('asked', '1조각(M) 기본', 'opt:size=M'), ('ASK', '2조각 (L) / 사이즈 선택 / 안내', None)] options None []
+neon_44 [7, 8, 0] 378
+TOTAL [37, 48, 18]

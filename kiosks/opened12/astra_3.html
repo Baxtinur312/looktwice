@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080, initial-scale=1">
+<title>차곡다방</title>
+<style>
+*{box-sizing:border-box}
+html,body,main{margin:0;width:1080px;height:1920px;overflow:hidden}
+:root{--sm:29px;--base:35px;--lg:45px;--xl:65px;--paper:#f5f1e7;--card:#fff;--ink:#242922;--sub:#54594e;--line:#d5d6c9;--accent:#195846;--on:#fff;--round:14px;--type:"Noto Sans CJK KR";--title:"Noto Serif CJK KR"}
+body{background:var(--paper);color:var(--ink);font:500 var(--base)/1.36 var(--type),sans-serif;word-break:keep-all;user-select:none}
+main{position:relative;isolation:isolate}
+h1,h2,h3,p{margin:0}h1{font:800 var(--xl)/1.3 var(--title),serif}h2{font-size:var(--lg);line-height:1.3}h3{font-size:var(--base)}
+small,.sub{font-size:var(--sm);color:var(--sub)}
+button{font:700 var(--base)/1.25 var(--type),sans-serif;cursor:pointer;min-height:80px;min-width:72px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:var(--round);padding:12px 20px;position:relative}
+button:focus-visible{outline:6px solid #3195ff;outline-offset:-6px}
+button *{pointer-events:none}
+button:disabled{cursor:default}
+.primary,.chosen{background:var(--accent);color:var(--on);border-color:var(--accent)}
+.chosen small,.primary small{color:inherit}
+.chosen:after{content:"";width:16px;height:16px;position:absolute;right:12px;top:12px;border-radius:50%;background:var(--on)}
+.money{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.between,.row,.bar,.equal,.line,.item{display:flex;align-items:center;gap:18px}
+.between,.bar{justify-content:space-between}
+.equal>*{flex:1}
+.stack{display:grid;gap:24px}
+.bottom{position:absolute;left:0;bottom:0;width:100%;padding:36px 44px;background:var(--card);border-top:2px solid var(--line)}
+.bottom button{height:126px}
+.grow{flex:1;min-width:0}
+.veil{position:absolute;inset:0;display:grid;place-items:center;z-index:3;background:#030a10a6}
+.modal{background:var(--paper);color:var(--ink);width:910px;padding:60px;display:grid;gap:44px;border-radius:24px;box-shadow:0 20px 65px #0004}
+.alert{z-index:9}
+.alert .modal{width:868px;gap:50px;text-align:center;padding:78px 52px 54px}
+.alert h2{font-size:52px}.alert button{height:124px}
+.line{min-height:160px;border-bottom:2px solid var(--line);padding:16px 0;gap:12px}
+.line b{display:block}.line small{display:block;margin-top:6px}
+.line button{padding:0 9px;min-height:76px;font-size:var(--sm)}
+.line .money{text-align:right;min-width:165px}
+.line em{font:inherit;min-width:46px;text-align:center}
+.count{display:flex;align-items:center;gap:7px}
+.ticket{padding:50px 48px}.ticket h2{margin-bottom:32px}
+.total{padding:34px 0;font-size:var(--lg);border-top:3px solid currentColor}
+.paybox button{height:164px;font-size:var(--lg)}
+.sold,.sold:disabled{color:var(--sub);background:var(--paper);border:2px dashed var(--line)}
+.sold .art{opacity:.35}.stock{color:#b63822;font-weight:800}
+.art{display:block;flex:none}
+.done{height:100%;display:flex;align-items:center;justify-content:center;gap:54px;flex-direction:column;text-align:center}
+.done strong{font:800 135px/1.15 var(--title),serif;color:var(--accent)}
+.done button{width:620px;height:134px}
+.pager{display:flex;justify-content:center;align-items:center;gap:28px}
+.pager button{font-size:var(--sm);min-height:76px}
+/* Brand */
+:root{--paper:#fbf8ed;--ink:#28291d;--sub:#5e594d;--line:#cabfa1;--card:#fffdf6;--on:#fffdf6;--title:"NanumMyeongjo";--type:"NanumGothic";--round:2px}
+.bar{background:var(--accent);color:var(--on);height:180px;padding:22px 38px}
+.bar button{font-size:29px;padding:15px 22px}
+.bar h1{font-size:57px;letter-spacing:8px}
+.bar p{font-size:24px;letter-spacing:3px;margin-top:5px}
+.welcome{height:100%;padding:114px 86px;text-align:center}
+.welcome h1{font-size:100px;color:var(--accent);letter-spacing:7px}
+.welcome .art{width:540px;height:510px;margin:48px auto 22px}
+.welcome h2{font-size:53px;margin:70px 0 34px}
+.welcome button{font-size:54px;height:166px}
+.welcome .stack{margin:60px 44px}
+.welcome p{font-weight:700;color:var(--accent)}
+.ornament{border-block:6px double var(--line);padding:48px 0}
+.side{display:grid;grid-template-columns:322px 1fr;height:1740px}
+.pad{padding:44px 22px;background:#eee6d4;display:flex;flex-direction:column;border-right:2px solid var(--line)}
+.pad h2{font-size:39px;border-bottom:5px double #a19374;padding-bottom:24px;color:var(--accent)}
+.pad .grow{padding:26px 0}
+.pad .total{font-size:38px;border-top:5px double #a19374;display:grid;gap:16px}
+.pad button{font-size:33px;padding:10px 8px;height:108px}
+.pad .primary{margin-top:15px;height:146px;font-size:41px}
+.pad .money{color:var(--accent)}
+.pad .slip{padding:0 0 24px;border-bottom:2px solid #a19374;margin-bottom:24px}
+.pad .slip b{font-size:31px}
+.pad .slip small{font-size:27px;display:block;line-height:1.45;margin-top:8px}
+.pad .slip .money{display:block;font-size:34px;margin-top:12px}
+.shop{position:relative;padding:42px 22px 0}
+.shop h2{margin:0 0 26px;font:800 48px/1.3 var(--title),serif;color:var(--accent)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.item{height:394px;padding:15px 12px;display:flex;align-items:center;justify-content:flex-start;gap:8px;flex-direction:column}
+.item .art{height:190px;width:226px}
+.item b{font-size:33px;line-height:1.33;display:grid;place-items:center;min-height:96px}
+.item .money{font-size:34px;color:var(--accent)}
+.item.ice{border-top:7px solid #457ba4}
+.item.hot{border-top:7px solid #b55739}
+.shop .pager{height:146px}
+.shop .pager button{min-width:142px}
+.tabs{position:absolute;bottom:70px;left:22px;right:22px;border-top:4px double var(--line);padding-top:25px;gap:12px}
+.tabs button{height:112px;font-size:36px}
+.panel{justify-items:end;background:#191811a8}
+.panel section{width:765px;height:100%;padding:74px 48px;display:flex;flex-direction:column;gap:34px;background:var(--paper);box-shadow:-12px 0 30px #221a0933}
+.panel h2{font-size:49px;color:var(--accent)}
+.panel .art{width:340px;margin:0 auto}
+.panel button{height:121px;text-align:left;padding:14px 40px}
+.panel .stack button small{margin-left:10px;float:right}
+.panel .equal button{text-align:center;padding:12px}
+.panel .total{margin-top:auto}
+.ticket{padding:70px 44px}
+.ticket .total{border-top:6px double var(--ink)}
+.paybox{padding:0 44px}
+.paybox .equal{margin-top:30px}
+.paybox button{font-size:39px}
+.bonus{padding:88px 60px}
+.bonus h2{font-size:62px;margin-bottom:42px;font-family:var(--title)}
+.bonus .art{width:460px;margin:60px auto}
+.bonus button{height:140px;font-size:43px}
+.bonus .between{margin:30px 0}
+</style>
+<main id="app"></main>
+<script>
+'use strict';
+// Catalogue
+const brand='차곡다방';
+const palette=['#29594c','#674330','#6b402b','#493a58','#3c5436','#1a5363'];
+const sizeList=[['M','보통',0],['L','큰 잔',600]];
+const groups=[
+ ['커피',[
+ ['핫 아메리카노',2900,'f'],['아이스 아메리카노',3200,'f'],
+ ['핫 디카페인 아메리카노',3600,'f'],['아이스 디카페인 아메리카노',3900,'f'],
+ ['핫 카페라떼',3900,'f'],['아이스 카페라떼',4200,'f'],
+ ['핫 바닐라라떼',4500,'f'],['아이스 바닐라라떼',4800,'f'],
+ ['핫 카페모카',4600,'f'],['아이스 카페모카',4900,'f'],
+ ['핫 연유라떼',4700,'f'],['아이스 연유라떼',5000,'f']]],
+ ['전통차',[
+ ['핫 유자차',4300,'f'],['아이스 유자차',4500,'f'],['핫 대추차',5100,'f'],
+ ['아이스 대추차',5200,'f',true],['핫 매실차',4900,'f'],['아이스 매실차',5100,'f']]],
+ ['다과',[
+ ['꿀 약과',2300,'b'],['미니 약과 세트',4300,'b'],['쑥 케이크',5500,'c'],
+ ['흑임자 케이크',5900,'c'],['인절미 케이크',6200,'c'],['호두과자',3400,'b']]]];
+const offer=['찹쌀떡',2200];
+const methods=[['card','신용·체크카드'],['qr','QR 결제'],['mobile','모바일 상품권']];
+window.hasAd=false;
+// Engine
+const root=document.getElementById('app');
+const seed=(Number(new URLSearchParams(location.search).get('seed')??1)||0)>>>0;
+let rng=(seed^0x6a09e667)>>>0;
+function rand(n){rng=(Math.imul(1664525,rng)+1013904223)>>>0;return Math.floor(rng/4294967296*n)}
+document.documentElement.style.setProperty('--accent',palette[seed%palette.length]);
+const categories=groups.map(g=>g[0]);
+const catalogue=[],kindById={},variants={};
+groups.forEach(([cat,rows],group)=>{
+ const list=rows.map(([name,price,kind,soldout=false],index)=>{
+  const id='k'+group+'_'+index;
+  const fixedTemp=name.startsWith('아이스 ')?'ICE':name.startsWith('핫 ')?'HOT':null;
+  const base=name.replace(/^(아이스 |핫 )/,'');
+  const temps=kind==='d'||kind==='t'?['HOT','ICE']:[];
+  const sizes=kind==='d'||kind==='f'?sizeList.map(([key,label,add])=>({key,label,add})):[];
+  kindById[id]=kind;variants[id]=index;
+  return {id,name,base,cat,price:price+(rand(4)-1)*100,fixedTemp,temps,sizes,soldout};
+ });
+ for(let i=list.length-1;i>0;i--){const j=rand(i+1);[list[i],list[j]]=[list[j],list[i]]}
+ catalogue.push(...list);
+});
+let state,category,page,step,ad=0,billPage=0;
+const pageSize=6;
+function reset(){
+ state={screen:'start',modal:null,togo:null,sel:null,cart:[],total:0,method:null,done:false};
+ category=categories[0];page=0;step=0;billPage=0;
+}
+function kioskMenu(){return structuredClone(catalogue)}
+function kioskState(){return structuredClone(state)}
+function allItems(){return catalogue.filter(x=>x.cat===category)}
+function visible(){return allItems().slice(page*pageSize,(page+1)*pageSize)}
+function item(id){return catalogue.find(x=>x.id===id)}
+function selected(){return item(state.sel.id)}
+function amount(){return selected().price+(selected().sizes.find(x=>x.key===state.sel.size)?.add||0)}
+function total(){state.total=state.cart.reduce((n,x)=>n+x.qty*x.price,0)}
+function append(base,temp,size,price){
+ const same=state.cart.find(x=>x.base===base&&x.temp===temp&&x.size===size&&x.price===price);
+ if(same)same.qty++;else state.cart.push({base,temp,size,qty:1,price});
+ billPage=Math.floor((state.cart.length-1)/5);total();
+}
+function triggerPopup(kind){
+ if(state.done||!['promo','timeout','notice'].includes(kind))return false;
+ state.modal=kind;render();return true;
+}
+function tickAd(n){
+ if(!window.hasAd)return;
+ ad=((Math.trunc(n)%6)+6)%6;
+ const box=document.getElementById('banner');
+ if(box)box.outerHTML=banner();
+}
+function mutate(kind,seed=1){
+ if(state.screen!=='menu'||state.modal)return false;
+ const list=visible().filter(m=>!m.soldout);
+ if(!list.length)return false;
+ const n=Math.abs(Math.floor(seed))%list.length,x=list[n];
+ if(kind==='price')x.price+=x.price%1000===900?-100:100;
+ else if(kind==='soldout')x.soldout=true;
+ else if(kind==='swap'&&list.length>1){
+  const i=catalogue.indexOf(x),j=catalogue.indexOf(list[(n+1)%list.length]);
+  [catalogue[i],catalogue[j]]=[catalogue[j],catalogue[i]];
+ }else return false;
+ render();return true;
+}
+function btn(role,text,cls=''){
+ return '<button type="button" class="'+cls+'" '+(role?'data-gt="'+role+'"':'disabled')+'>'+text+'</button>';
+}
+const won=n=>n.toLocaleString('ko-KR')+'원';
+const money=n=>'<span class="money">'+won(n)+'</span>';
+const count=()=>state.cart.reduce((n,x)=>n+x.qty,0);
+const place=()=>state.togo==='here'?'매장':'포장';
+const tempText=t=>t==='HOT'?'핫':t==='ICE'?'아이스':'';
+const sizeText=s=>sizeList.find(x=>x[0]===s)?.[1]||'';
+function line(x,i,edit=true){
+ const note=[tempText(x.temp),sizeText(x.size)].filter(Boolean).join(' / ');
+ return '<div class="line"><div class="grow"><b>'+x.base+'</b><small>'+(note||'단품')+(edit?'':' · '+x.qty+'개')+'</small></div>'+
+ (edit?'<div class="count">'+btn('dec:'+i,'−')+'<em>'+x.qty+'</em>'+btn('inc:'+i,'+')+'</div>':'')+
+ money(x.qty*x.price)+(edit?btn('remove:'+i,'삭제'):'')+'</div>';
+}
+function bill(edit=true){
+ const start=billPage*5;
+ return state.cart.slice(start,start+5).map((x,n)=>line(x,start+n,edit)).join('')+
+ (state.cart.length>5?'<div class="pager">'+(start?btn('other:billprev','이전 목록'):'')+' '+(billPage+1)+' / '+Math.ceil(state.cart.length/5)+' '+(start+5<state.cart.length?btn('other:billnext','다음 목록'):'')+'</div>':'');
+}
+function tabs(cls='tabs equal'){
+ return '<nav class="'+cls+'">'+categories.map(x=>btn('cat:'+x,x,category===x?'chosen':'')).join('')+'</nav>';
+}
+function feature(text){return '<span class="stock">'+text+'</span>'}
+function option(type,key,label){
+ return btn('opt:'+type+'='+key,label,state.sel[type]===key?'chosen':'');
+}
+function sizes(){
+ return selected().sizes.map(x=>option('size',x.key,x.label+'<br><small>'+(x.add?'+'+won(x.add):'기본')+'</small>')).join('');
+}
+function methodButtons(){return methods.map(([key,label])=>btn('method:'+key,label)).join('')}
+function go(screen){state.screen=screen;state.modal=null}
+function order(){
+ const x=selected();append(x.base,state.sel.temp,state.sel.size,amount());
+ state.sel=null;go(afterAdd);
+}
+root.addEventListener('click',e=>{
+ const hit=e.target.closest('button[data-gt]');
+ if(!hit||!root.contains(hit))return;
+ const [role,v]=hit.dataset.gt.split(':');
+ if(state.modal&&state.modal!=='options'){
+  if(role==='close'&&v==='popup')state.modal=normalModal();
+  else if(role==='other'&&v==='accept'){append(offer[0],null,null,offer[1]);state.modal=normalModal()}
+  else if(role==='other'&&v==='quit')reset();
+  else return;
+  render();return;
+ }
+ switch(role){
+  case 'start':state.togo=v;go('menu');break;
+  case 'cat':category=v;page=0;break;
+  case 'nav':if(v==='home')reset();else page+=v==='next'?1:-1;break;
+  case 'item':{
+   const x=item(v);if(!x||x.soldout)return;
+   step=0;state.sel={id:v,temp:x.fixedTemp||x.temps[0]||null,size:x.sizes[defaultSize]?.key||x.sizes[0]?.key||null};
+   go('options');state.modal=normalModal();break;
+  }
+  case 'opt':{const [type,val]=v.split('=');state.sel[type]=val;break}
+  case 'next':if(state.screen==='options')step++;else go('pay');break;
+  case 'close':state.sel=null;go('menu');break;
+  case 'add':order();break;
+  case 'cart':go('cart');break;
+  case 'back':if(v==='step')step--;else go(v);break;
+  case 'pay':if(state.cart.length)go(afterPay);break;
+  case 'method':state.method=v;state.done=true;go('done');break;
+  case 'other':
+   if(v==='suggest'){
+    const x=catalogue.find(y=>y.cat===categories[2]&&!y.soldout);
+    if(x)append(x.base,null,null,x.price);
+    go('pay');
+   }
+   if(v==='billprev')billPage--;if(v==='billnext')billPage++;break;
+  case 'inc':case 'dec':case 'remove':{
+   const x=state.cart[+v];
+   if(role==='inc')x.qty++;
+   if(role==='dec')x.qty--;
+   if(!x.qty||role==='remove')state.cart.splice(+v,1);
+   billPage=Math.max(0,Math.min(billPage,Math.ceil(state.cart.length/5)-1));
+   total();if(!state.cart.length)go('menu');break;
+  }
+ }
+ render();
+});
+function popup(){
+ let title,desc,actions;
+ if(state.modal==='promo'){
+  title='추천 다과를 담을까요?';desc=offer[0]+' 1개를 '+won(offer[1])+'에 추가해 보세요.';
+  actions=btn('close:popup','괜찮아요')+btn('other:accept','함께 담기','primary');
+ }else if(state.modal==='timeout'){
+  title='주문을 이어 가시겠어요?';desc='입력이 없어 잠시 후 처음 화면으로 돌아갑니다.';
+  actions=btn('other:quit','주문 취소')+btn('close:popup','계속하기','primary');
+ }else{
+  title='주문 안내';desc='주문하신 상품은 번호가 표시되면 받아 주세요.';
+  actions=btn('close:popup','확인','primary');
+ }
+ return '<div class="veil alert"><section class="modal"><h2>'+title+'</h2><p>'+desc+'</p><div class="equal">'+actions+'</div></section></div>';
+}
+function finish(){
+ return '<section class="done"><h1>'+brand+'</h1><h2>주문이 접수되었습니다</h2><p>주문 번호</p><strong>'+(101+seed%800)+'</strong><p>'+place()+' · '+won(state.total)+'</p>'+btn('nav:home','처음으로','primary')+'</section>';
+}
+function render(){
+ const pageView={start:welcome,menu:menuView,options:optionsView,cart:cartView,pay:payView,extra:extraView,done:finish}[state.screen]();
+ const overlay=state.modal&&state.modal!=='options';
+ root.innerHTML=overlay?'<div inert>'+pageView+'</div>'+popup():pageView;
+}
+// Storefront
+const defaultSize=0,afterAdd='menu',afterPay='extra';
+function normalModal(){return state.screen==='options'?'options':null}
+function banner(){return ''}
+function illustration(x){
+ const k=kindById[x.id],n=variants[x.id]||0;
+ const fills=['#663723','#472a1a','#d49e69','#ca8b56','#875139','#9a6a45','#87a569','#d79669','#e5ad38','#b92b47','#75422e','#dc9049'];
+ const liquid=x.cat===categories[1]?['#d89029','#e7af50','#894327','#8b4e27','#a78626','#c59b30'][n]:['#61321d','#64351e','#5f3823','#794528','#cd935b','#d09753','#ce965b','#dbaf73','#854524','#985832','#d3a658','#efbf8d'][n];
+ let shape;
+ if(k==='b')shape='<ellipse cx="110" cy="95" rx="84" ry="56" fill="#b16430"/><ellipse cx="110" cy="84" rx="84" ry="50" fill="#e9aa59"/><path d="M60 55q-12 25 2 42M87 45q-10 20 1 45M120 42q-11 20 1 44" stroke="#f8d59c" fill="none" stroke-width="12"/>';
+ else if(k==='c')shape='<path fill="#c78345" d="M23 83L183 40L198 113L30 146Z"/><path fill="#f6dca8" d="M23 72L198 62V112L26 134Z"/><path fill="#fff3cd" d="M23 74L154 22L198 62L28 104Z"/><circle cx="142" cy="47" r="18" fill="#af2425"/>';
+ else if(x.fixedTemp==='ICE')shape='<path d="M80 15H172L151 170H69L51 15Z" fill="#c7deea"/><path d="M61 42H163L147 163H74Z" fill="'+liquid+'"/><path d="M119 112L139 5" stroke="#ae9073" stroke-width="8"/><path d="M65 38L73 66L100 61L90 30ZM102 43L116 75L147 69L136 39ZM86 83L108 105L133 90L117 67Z" fill="#fff9"/><path d="M60 15L73 159" stroke="#fffd" stroke-width="5"/>';
+ else shape='<ellipse cx="110" cy="137" rx="99" ry="28" fill="#cfbaa0"/><path d="M168 54q57-8 29 35q-13 20-44 14" fill="none" stroke="#ba9678" stroke-width="12"/><path d="M30 50H178Q175 152 101 146Q34 145 30 50" fill="#d7bda4"/><path d="M30 50H149Q142 134 89 140Q35 136 30 50" fill="#f3e2cb"/><ellipse cx="104" cy="50" rx="74" ry="34" fill="#fff4e4"/><ellipse cx="104" cy="50" rx="65" ry="26" fill="'+liquid+'"/><path d="M69 50q42-29 65 1q-20 18-47 6q-13-10 15-14" fill="none" stroke="#ffe5b980" stroke-width="6"/>';
+ return '<svg aria-hidden="true" class="art" viewBox="0 0 222 178">'+shape+'</svg>';
+}
+
+function welcome(){
+ return '<section class="welcome"><div class="ornament"><h1>'+brand+'</h1><p>차와 커피, 우리 다과</p>'+illustration(item('k1_0'))+'</div><h2>주문을 시작합니다</h2><div class="stack">'+btn('start:here','매장에서 먹기')+btn('start:togo','포장해 가기','primary')+'</div><small>일회용 컵은 포장 주문에만 제공됩니다.</small></section>';
+}
+function bar(){
+ return '<header class="bar"><div><h1>'+brand+'</h1><p>차와 커피, 우리 다과</p></div><div class="row">'+place()+' 이용'+btn('nav:home','처음 화면')+'</div></header>';
+}
+function tile(x){
+ const cls=x.fixedTemp==='ICE'?' ice':x.fixedTemp==='HOT'?' hot':'';
+ return btn(x.soldout?null:'item:'+x.id,illustration(x)+'<b>'+x.name+'</b>'+(x.soldout?feature('재료 소진'):money(x.price)),'item'+cls+(x.soldout?' sold':''));
+}
+function slip(){
+ const qty=count(),more=Math.max(0,state.cart.length-4);
+ const rows=state.cart.slice(-4).map(x=>'<div class="slip"><b>'+x.base+'</b><small>'+[tempText(x.temp),sizeText(x.size),x.qty+'개'].filter(Boolean).join(' · ')+'</small>'+money(x.price*x.qty)+'</div>').join('');
+ return '<aside class="pad"><h2>주문 내역</h2><div class="grow">'+(rows||'<p>담은 메뉴가 없습니다.</p>')+(more?'<small>외 '+more+'종</small>':'')+
+ '</div><div class="total">합계 '+qty+'개'+money(state.total)+'</div>'+btn(qty?'cart:open':null,'수량 변경')+btn(qty?'pay:go':null,'결제하기',qty?'primary':'')+'</aside>';
+}
+function menuView(){
+ const pages=Math.ceil(allItems().length/pageSize);
+ const controls=pages>1?'<div class="pager">'+btn(page?'nav:prev':null,'이전')+(page+1)+' / '+pages+btn(page+1<pages?'nav:next':null,'다음')+'</div>':'';
+ return bar()+'<section class="side">'+slip()+'<section class="shop"><h2>'+category+'</h2><div class="tiles">'+visible().map(tile).join('')+'</div>'+controls+tabs()+'</section></section>';
+}
+function optionsView(){
+ const x=selected(),choices=x.sizes.length?'<h3>잔 크기</h3><div class="stack">'+sizes().replaceAll('<br>','')+'</div>':'<h3>다과 1개를 담을까요?</h3>';
+ return '<div inert>'+menuView()+'</div><div class="veil panel"><section><small>선택하신 메뉴</small><h2>'+x.name+'</h2>'+illustration(x)+'<div class="between">기본 금액'+money(x.price)+'</div>'+choices+
+ '<div class="total between">상품 금액'+money(amount())+'</div><div class="equal">'+btn('close:options','취소')+btn('add:cart','담기','primary')+'</div></section></div>';
+}
+function cartView(){
+ return bar()+'<section class="ticket"><h2>장바구니 수정</h2>'+bill()+'<div class="total between">주문 합계'+money(state.total)+'</div></section><div class="bottom equal">'+btn('back:menu','메뉴 선택')+btn('pay:go','결제하기','primary')+'</div>';
+}
+function extraView(){
+ const x=catalogue.find(y=>y.cat===categories[2]&&!y.soldout);
+ if(!x)return bar()+'<section class="bonus"><h2>주문 확인</h2><div class="stack">'+btn('next:step','다음','primary')+btn('back:cart','주문 수정')+'</div></section>';
+ return bar()+'<section class="bonus"><h2>다과도 함께 드시겠어요?</h2><p>차와 잘 어울리는 오늘의 추천 메뉴입니다.</p>'+illustration(x)+'<div class="between"><h2>'+x.name+'</h2><h2>'+money(x.price)+'</h2></div><div class="stack">'+btn('other:suggest','다과 추가 후 결제','primary')+btn('next:step','추가 없이 결제')+'</div></section><div class="bottom equal">'+btn('back:cart','주문 수정')+'</div>';
+}
+function payView(){
+ return bar()+'<section class="ticket"><h2>최종 주문 내역</h2>'+bill(false)+'<div class="total between">결제하실 금액'+money(state.total)+'</div></section><section class="paybox"><h2>결제 방법</h2><div class="equal">'+methodButtons()+'</div></section><div class="bottom equal">'+btn('back:cart','주문 내역으로')+'</div>';
+}
+reset();render();
+</script>
+</html>

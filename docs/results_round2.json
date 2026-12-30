@@ -1,0 +1,291 @@
+{
+ "orders_n": 96,
+ "orders_missing": 0,
+ "orders_ok": 70,
+ "orders_pct": 72.9,
+ "orders_ci": "63 to 81%",
+ "pages": {
+  "astra_01.html": [
+   3,
+   4
+  ],
+  "astra_04.html": [
+   4,
+   4
+  ],
+  "astra_05.html": [
+   0,
+   4
+  ],
+  "astra_06.html": [
+   4,
+   4
+  ],
+  "astra_08.html": [
+   4,
+   4
+  ],
+  "astra_10.html": [
+   3,
+   4
+  ],
+  "astra_11.html": [
+   4,
+   4
+  ],
+  "astra_12.html": [
+   0,
+   4
+  ],
+  "fable_01.html": [
+   3,
+   4
+  ],
+  "fable_02.html": [
+   4,
+   4
+  ],
+  "fable_05.html": [
+   4,
+   4
+  ],
+  "fable_06.html": [
+   3,
+   4
+  ],
+  "fable_08.html": [
+   3,
+   4
+  ],
+  "fable_09.html": [
+   4,
+   4
+  ],
+  "fable_10.html": [
+   4,
+   4
+  ],
+  "fable_11.html": [
+   3,
+   4
+  ],
+  "neon_02.html": [
+   4,
+   4
+  ],
+  "neon_03.html": [
+   3,
+   4
+  ],
+  "neon_05.html": [
+   2,
+   4
+  ],
+  "neon_07.html": [
+   1,
+   4
+  ],
+  "neon_08.html": [
+   2,
+   4
+  ],
+  "neon_09.html": [
+   4,
+   4
+  ],
+  "neon_11.html": [
+   4,
+   4
+  ],
+  "neon_12.html": [
+   0,
+   4
+  ]
+ },
+ "page_min": 0,
+ "false_ok": 0,
+ "ok_by_questions": {
+  "0": [
+   67,
+   75
+  ],
+  "1": [
+   3,
+   15
+  ],
+  "2": [
+   0,
+   6
+  ]
+ },
+ "size_questions": 61,
+ "answers_none": 20,
+ "wrong_after_question": 4,
+ "presses_after_question": 7,
+ "sure_but_wrong": 43,
+ "ok_with_togo_entered": 64,
+ "by_writer": {
+  "astra": [
+   22,
+   32
+  ],
+  "fable": [
+   28,
+   32
+  ],
+  "neon": [
+   20,
+   32
+  ]
+ },
+ "pages_with_a_correct_order": 21,
+ "presses": 775,
+ "wrong": 47,
+ "late_any": 2,
+ "late200": 1,
+ "late200_wrong": 0,
+ "squeezes": 816,
+ "squeezes_unchanged": 658,
+ "false_refused": 17,
+ "false_pct": 2.58,
+ "false_why": {
+  "refused: not ready": 8,
+  "refused: outside the button": 5,
+  "refused: pen not clear": 4
+ },
+ "refused_changed": 24,
+ "false_stops": 34,
+ "t_med": 78,
+ "t_p95": 175,
+ "ends": {
+  "correct": 70,
+  "lost: none of the choices": 16,
+  "unverified: basket not confirmed": 1,
+  "lost: same press repeated": 1,
+  "lost: sold out": 2,
+  "lost: size not offered": 2,
+  "timeout: guide": 1,
+  "unverified: eat-in or take-away not chosen": 3
+ },
+ "orders_changes": 68,
+ "pair_n": 0,
+ "pair_missing": 0,
+ "pair_full_ok": 0,
+ "pair_off_ok": 0,
+ "pair_full_wrong": 0,
+ "pair_off_wrong": 0,
+ "pair_off_false_ok": 0,
+ "timed_planned": 192,
+ "timed_void": 9,
+ "timed_void_why": {
+  "no pressing step": 8,
+  "no change possible here": 1
+ },
+ "timed_invalid": 0,
+ "timed_n": 183,
+ "timed_bad_off": 183,
+ "timed_bad_on": 55,
+ "timed_bad_on_counted": 55,
+ "timed_cut": 69.9,
+ "timed_early_n": 128,
+ "timed_early_off": 128,
+ "timed_early_on": 0,
+ "timed_early_invalid": 0,
+ "timed_early_cut": 100.0,
+ "timed_tail_n": 55,
+ "timed_tail_off": 55,
+ "timed_tail_on": 55,
+ "timed_late200": 0,
+ "timed_late200_wrong": 0,
+ "timed_by_offset": {
+  "0.6": [
+   30,
+   30,
+   0
+  ],
+  "0.3": [
+   29,
+   29,
+   0
+  ],
+  "0.15": [
+   34,
+   34,
+   0
+  ],
+  "0.08": [
+   35,
+   35,
+   0
+  ],
+  "0.0": [
+   27,
+   27,
+   27
+  ],
+  "-0.05": [
+   28,
+   28,
+   28
+  ]
+ },
+ "timed_by_kind": {
+  "timeout": [
+   45,
+   45,
+   9
+  ],
+  "promo": [
+   62,
+   62,
+   19
+  ],
+  "notice": [
+   68,
+   68,
+   24
+  ],
+  "swap": [
+   6,
+   6,
+   1
+  ],
+  "soldout": [
+   2,
+   2,
+   2
+  ]
+ },
+ "replay_same": [
+  46,
+  46
+ ],
+ "code": [
+  "8c92169c1a31"
+ ],
+ "pass": {
+  "1 orders correct": false,
+  "2 no false correct": true,
+  "3 no press on a screen changed 200 ms or longer": false,
+  "4 at least 80% fewer wrong presses, changes starting 80 ms or more before the relay": true,
+  "5 at most 5% refused without a change": true
+ },
+ "wrong_split": {
+  "none": 44,
+  "step": 3
+ },
+ "orders_ok_clean": 60,
+ "fail_with_basket": 16,
+ "fail_wrong_temp": 1,
+ "timed_kinds": {
+  "timeout": 45,
+  "promo": 62,
+  "notice": 68,
+  "swap": 6,
+  "soldout": 2
+ },
+ "early_off_empty": 113,
+ "early_off_other": 15,
+ "early_on_empty": 0,
+ "early_on_other": 0
+}

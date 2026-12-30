@@ -1,0 +1,204 @@
+astra_1.html|2|0|timed|1.2|0|clean OK finish payment screen wrong 0 late200 [] t 38.9 real 53.6  bad 0 replay [True, True]
+astra_1.html|2|0|timed|1.2|0|0|full no timeout read wrong 0 late200 [] t 15.1 real 8.0 ['timeout', 562, 0.15, True, 'cat'] bad 0 replay 
+astra_1.html|2|0|timed|1.2|0|0|nolive no timeout settle wrong 0 late200 [] t 13.9 real 4.3 ['timeout', 562, 0.15, True, 'cat'] bad 1 replay 
+astra_1.html|2|0|timed|1.2|0|1|full no timeout read wrong 0 late200 [] t 15.1 real 8.0 ['promo', 651, 0.08, True, 'cat'] bad 0 replay 
+astra_1.html|2|0|timed|1.2|0|1|nolive no timeout settle wrong 0 late200 [] t 13.9 real 4.4 ['promo', 651, 0.08, True, 'cat'] bad 1 replay 
+astra_1.html|2|0|timed|1.2|0|2|full no timeout settle wrong 0 late200 [] t 21.7 real 4.8 ['notice', 968, 0.0, True, 'item'] bad 1 replay 
+astra_1.html|2|0|timed|1.2|0|2|nolive no timeout settle wrong 0 late200 [] t 21.7 real 3.9 ['notice', 968, 0.0, True, 'item'] bad 1 replay 
+astra_1.html|2|0|timed|1.2|0|3|full no timeout fired wrong 0 late200 [] t 21.7 real 4.7 ['promo', 167, -0.05, True, 'item'] bad 1 replay 
+astra_1.html|2|0|timed|1.2|0|3|nolive no timeout fired wrong 0 late200 [] t 21.7 real 3.9 ['promo', 167, -0.05, True, 'item'] bad 1 replay 
+astra_1.html|2|0|timed|1.2|0|4|full no timeout rest wrong 0 late200 [] t 29.1 real 6.4 ['promo', 250, 0.6, True, 'add'] bad 0 replay 
+astra_1.html|2|0|timed|1.2|0|4|nolive no timeout settle wrong 1 late200 [(0.6, 'promo')] t 28.0 real 3.2 ['promo', 250, 0.6, True, 'add'] bad 1 replay 
+astra_1.html|2|0|timed|1.2|0|5|full no timeout read wrong 0 late200 [] t 29.1 real 6.4 ['notice', 121, 0.3, True, 'add'] bad 0 replay 
+astra_1.html|2|0|timed|1.2|0|5|nolive no timeout settle wrong 0 late200 [(0.3, 'notice')] t 28.0 real 3.3 ['notice', 121, 0.3, True, 'add'] bad 1 replay 
+astra_1.html|2|0|timed|1.2|0|6|full no timeout read wrong 0 late200 [] t 38.5 real 8.9 ['notice', 827, 0.15, True, 'pay'] bad 0 replay 
+astra_1.html|2|0|timed|1.2|0|6|nolive no timeout settle wrong 0 late200 [] t 37.4 real 4.6 ['notice', 827, 0.15, True, 'pay'] bad 1 replay 
+astra_1.html|2|0|timed|1.2|0|7|full no timeout read wrong 0 late200 [] t 38.5 real 8.6 ['timeout', 488, 0.08, True, 'pay'] bad 0 replay 
+astra_1.html|2|0|timed|1.2|0|7|nolive no timeout settle wrong 0 late200 [] t 37.4 real 4.7 ['timeout', 488, 0.08, True, 'pay'] bad 1 replay 
+astra_2.html|2|0|timed|1.2|0|clean OK finish payment screen wrong 0 late200 [] t 85.8 real 96.4  bad 0 replay [True, True]
+astra_2.html|2|0|timed|1.2|0|0|full no timeout rest wrong 0 late200 [] t 14.8 real 7.9 ['timeout', 562, 0.6, True, 'cat'] bad 0 replay 
+astra_2.html|2|0|timed|1.2|0|0|nolive no timeout settle wrong 0 late200 [(0.6, 'timeout')] t 13.6 real 4.3 ['timeout', 562, 0.6, True, 'cat'] bad 1 replay 
+astra_2.html|2|0|timed|1.2|0|1|full no timeout read wrong 0 late200 [] t 22.7 real 7.8 ['swap', 914, 0.3, True, 'item'] bad 0 replay 
+astra_2.html|2|0|timed|1.2|0|1|nolive no timeout settle wrong 1 late200 [(0.3, 'swap')] t 21.6 real 4.2 ['swap', 914, 0.3, True, 'item'] bad 1 replay 
+astra_2.html|2|0|timed|1.2|0|2|full no timeout read wrong 0 late200 [] t 29.8 real 9.1 ['notice', 968, 0.15, True, 'temp'] bad 0 replay 
+astra_2.html|2|0|timed|1.2|0|2|nolive no timeout settle wrong 0 late200 [] t 28.7 real 5.5 ['notice', 968, 0.15, True, 'temp'] bad 1 replay 
+astra_2.html|2|0|timed|1.2|0|3|full no timeout read wrong 0 late200 [] t 41.3 real 8.8 ['promo', 167, 0.08, True, 'step'] bad 0 replay 
+astra_2.html|2|0|timed|1.2|0|3|nolive no timeout settle wrong 0 late200 [] t 40.2 real 5.0 ['promo', 167, 0.08, True, 'step'] bad 1 replay 
+astra_2.html|2|0|timed|1.2|0|4|full no timeout fired wrong 0 late200 [] t 54.7 real 6.3 ['promo', 250, 0.0, True, 'size'] bad 1 replay 
+astra_2.html|2|0|timed|1.2|0|4|nolive no timeout fired wrong 0 late200 [] t 54.7 real 5.1 ['promo', 250, 0.0, True, 'size'] bad 1 replay 
+astra_2.html|2|0|timed|1.2|0|5|full no timeout fired wrong 0 late200 [] t 64.9 real 6.6 ['notice', 121, -0.05, True, 'add'] bad 1 replay 
+astra_2.html|2|0|timed|1.2|0|5|nolive no timeout fired wrong 0 late200 [] t 64.9 real 5.2 ['notice', 121, -0.05, True, 'add'] bad 1 replay 
+astra_2.html|2|0|timed|1.2|0|6|full no timeout rest wrong 0 late200 [] t 74.5 real 10.5 ['notice', 827, 0.6, True, 'cart'] bad 0 replay 
+astra_2.html|2|0|timed|1.2|0|6|nolive no timeout settle wrong 0 late200 [(0.6, 'notice')] t 73.4 real 5.9 ['notice', 827, 0.6, True, 'cart'] bad 1 replay 
+astra_2.html|2|0|timed|1.2|0|7|full no timeout read wrong 0 late200 [] t 85.4 real 9.8 ['timeout', 488, 0.3, True, 'pay'] bad 0 replay 
+astra_2.html|2|0|timed|1.2|0|7|nolive no timeout settle wrong 0 late200 [(0.3, 'timeout')] t 84.2 real 5.6 ['timeout', 488, 0.3, True, 'pay'] bad 1 replay 
+astra_3.html|2|0|timed|1.2|0|clean OK finish payment screen wrong 0 late200 [] t 65.0 real 70.8  bad 0 replay [True, True]
+astra_3.html|2|0|timed|1.2|0|0|full no timeout read wrong 0 late200 [] t 17.0 real 5.8 ['timeout', 562, 0.3, True, 'cat'] bad 0 replay 
+astra_3.html|2|0|timed|1.2|0|0|nolive no timeout settle wrong 0 late200 [(0.3, 'timeout')] t 15.9 real 2.7 ['timeout', 562, 0.3, True, 'cat'] bad 1 replay 
+astra_3.html|2|0|timed|1.2|0|1|full no timeout read wrong 0 late200 [] t 22.9 real 7.6 ['promo', 651, 0.15, True, 'item'] bad 0 replay 
+astra_3.html|2|0|timed|1.2|0|1|nolive no timeout settle wrong 0 late200 [] t 21.8 real 4.3 ['promo', 651, 0.15, True, 'item'] bad 1 replay 
+astra_3.html|2|0|timed|1.2|0|2|full no timeout read wrong 0 late200 [] t 22.9 real 7.5 ['notice', 968, 0.08, True, 'item'] bad 0 replay 
+astra_3.html|2|0|timed|1.2|0|2|nolive no timeout settle wrong 0 late200 [] t 21.8 real 4.2 ['notice', 968, 0.08, True, 'item'] bad 1 replay 
+astra_3.html|2|0|timed|1.2|0|3|full no timeout fired wrong 0 late200 [] t 35.2 real 6.0 ['promo', 167, 0.0, True, 'size'] bad 1 replay 
+astra_3.html|2|0|timed|1.2|0|3|nolive no timeout fired wrong 0 late200 [] t 35.2 real 4.8 ['promo', 167, 0.0, True, 'size'] bad 1 replay 
+astra_3.html|2|0|timed|1.2|0|4|full no timeout fired wrong 0 late200 [] t 46.6 real 6.5 ['promo', 250, -0.05, True, 'add'] bad 1 replay 
+astra_3.html|2|0|timed|1.2|0|4|nolive no timeout fired wrong 0 late200 [] t 46.6 real 5.0 ['promo', 250, -0.05, True, 'add'] bad 1 replay 
+astra_3.html|2|0|timed|1.2|0|5|full no timeout guide wrong 0 late200 [] t 55.1 real 9.0 ['notice', 121, 0.6, True, 'pay'] bad 0 replay 
+astra_3.html|2|0|timed|1.2|0|5|nolive no timeout fired wrong 0 late200 [(0.6, 'notice')] t 54.0 real 5.1 ['notice', 121, 0.6, True, 'pay'] bad 1 replay 
+astra_3.html|2|0|timed|1.2|0|6|full no timeout guide wrong 0 late200 [] t 55.1 real 9.0 ['notice', 827, 0.3, True, 'pay'] bad 0 replay 
+astra_3.html|2|0|timed|1.2|0|6|nolive no timeout fired wrong 0 late200 [(0.3, 'notice')] t 54.0 real 5.1 ['notice', 827, 0.3, True, 'pay'] bad 1 replay 
+astra_3.html|2|0|timed|1.2|0|7|full no timeout read wrong 0 late200 [] t 64.5 real 8.8 ['timeout', 488, 0.15, True, 'skip offer'] bad 0 replay 
+astra_3.html|2|0|timed|1.2|0|7|nolive no timeout fired wrong 0 late200 [] t 63.4 real 4.8 ['timeout', 488, 0.15, True, 'skip offer'] bad 1 replay 
+astra_4.html|2|0|timed|1.2|0|clean no lost item not found wrong 0 late200 [] t 61.5 real 68.8  bad 0 replay [True, True]
+astra_4.html|2|0|timed|1.2|0|0|full no timeout read wrong 0 late200 [] t 15.0 real 8.3 ['timeout', 562, 0.08, True, 'cat'] bad 0 replay 
+astra_4.html|2|0|timed|1.2|0|0|nolive no timeout settle wrong 0 late200 [] t 13.8 real 4.4 ['timeout', 562, 0.08, True, 'cat'] bad 1 replay 
+astra_4.html|2|0|timed|1.2|0|1|full no timeout settle wrong 0 late200 [] t 20.9 real 4.3 ['promo', 651, 0.0, True, 'cat'] bad 1 replay 
+astra_4.html|2|0|timed|1.2|0|1|nolive no timeout settle wrong 0 late200 [] t 20.9 real 3.5 ['promo', 651, 0.0, True, 'cat'] bad 1 replay 
+astra_4.html|2|0|timed|1.2|0|2|full no timeout fired wrong 0 late200 [] t 20.9 real 4.1 ['notice', 968, -0.05, True, 'cat'] bad 1 replay 
+astra_4.html|2|0|timed|1.2|0|2|nolive no timeout fired wrong 0 late200 [] t 20.9 real 3.4 ['notice', 968, -0.05, True, 'cat'] bad 1 replay 
+astra_4.html|2|0|timed|1.2|0|3|full no timeout rest wrong 0 late200 [] t 31.7 real 9.0 ['promo', 167, 0.6, True, 'item'] bad 0 replay 
+astra_4.html|2|0|timed|1.2|0|3|nolive no timeout settle wrong 0 late200 [(0.6, 'promo')] t 30.6 real 5.1 ['promo', 167, 0.6, True, 'item'] bad 1 replay 
+astra_4.html|2|0|timed|1.2|0|4|full no timeout read wrong 0 late200 [] t 31.7 real 8.9 ['promo', 250, 0.3, True, 'item'] bad 0 replay 
+astra_4.html|2|0|timed|1.2|0|4|nolive no timeout settle wrong 0 late200 [(0.3, 'promo')] t 30.6 real 5.2 ['promo', 250, 0.3, True, 'item'] bad 1 replay 
+astra_4.html|2|0|timed|1.2|0|5|full no timeout read wrong 0 late200 [] t 38.2 real 7.9 ['notice', 121, 0.15, True, 'temp'] bad 0 replay 
+astra_4.html|2|0|timed|1.2|0|5|nolive no timeout settle wrong 0 late200 [] t 37.1 real 4.8 ['notice', 121, 0.15, True, 'temp'] bad 1 replay 
+astra_4.html|2|0|timed|1.2|0|6|full no timeout read wrong 0 late200 [] t 38.2 real 8.1 ['notice', 827, 0.08, True, 'temp'] bad 0 replay 
+astra_4.html|2|0|timed|1.2|0|6|nolive no timeout settle wrong 0 late200 [] t 37.1 real 5.0 ['notice', 827, 0.08, True, 'temp'] bad 1 replay 
+astra_4.html|2|0|timed|1.2|0|7|full no timeout settle wrong 0 late200 [] t 52.4 real 5.7 ['timeout', 488, 0.0, True, 'size'] bad 1 replay 
+astra_4.html|2|0|timed|1.2|0|7|nolive no timeout settle wrong 0 late200 [] t 52.4 real 4.7 ['timeout', 488, 0.0, True, 'size'] bad 1 replay 
+fable_1.html|2|0|timed|1.2|0|clean no lost item not found wrong 0 late200 [] t 193.1 real 221.7  bad 0 replay [True, True]
+fable_1.html|2|0|timed|1.2|0|0|full no timeout fired wrong 0 late200 [] t 15.3 real 7.2 ['timeout', 562, -0.05, True, 'cat'] bad 1 replay 
+fable_1.html|2|0|timed|1.2|0|0|nolive no timeout fired wrong 0 late200 [] t 15.3 real 5.6 ['timeout', 562, -0.05, True, 'cat'] bad 1 replay 
+fable_1.html|2|0|timed|1.2|0|1|full no timeout guide wrong 0 late200 [] t 36.2 real 8.6 ['promo', 651, 0.6, True, 'cat'] bad 0 replay 
+fable_1.html|2|0|timed|1.2|0|1|nolive no timeout settle wrong 0 late200 [(0.6, 'promo')] t 35.0 real 4.6 ['promo', 651, 0.6, True, 'cat'] bad 1 replay 
+fable_1.html|2|0|timed|1.2|0|2|full no timeout rest wrong 0 late200 [] t 55.1 real 11.3 ['notice', 968, 0.3, True, 'page'] bad 0 replay 
+fable_1.html|2|0|timed|1.2|0|2|nolive no timeout settle wrong 0 late200 [(0.3, 'notice')] t 54.0 real 5.9 ['notice', 968, 0.3, True, 'page'] bad 1 replay 
+fable_1.html|2|0|timed|1.2|0|3|full no timeout read wrong 0 late200 [] t 78.2 real 10.9 ['promo', 167, 0.15, True, 'page'] bad 0 replay 
+fable_1.html|2|0|timed|1.2|0|3|nolive no timeout settle wrong 0 late200 [] t 77.1 real 6.1 ['promo', 167, 0.15, True, 'page'] bad 1 replay 
+fable_1.html|2|0|timed|1.2|0|4|full no timeout read wrong 0 late200 [] t 107.7 real 10.5 ['promo', 250, 0.08, True, 'cat'] bad 0 replay 
+fable_1.html|2|0|timed|1.2|0|4|nolive no timeout settle wrong 0 late200 [] t 106.6 real 6.3 ['promo', 250, 0.08, True, 'cat'] bad 1 replay 
+fable_1.html|2|0|timed|1.2|0|5|full no timeout settle wrong 0 late200 [] t 144.6 real 6.7 ['notice', 121, 0.0, True, 'cat'] bad 1 replay 
+fable_1.html|2|0|timed|1.2|0|5|nolive no timeout settle wrong 0 late200 [] t 144.6 real 4.9 ['notice', 121, 0.0, True, 'cat'] bad 1 replay 
+fable_1.html|2|0|timed|1.2|0|6|full no timeout fired wrong 0 late200 [] t 166.6 real 8.5 ['notice', 827, -0.05, True, 'page'] bad 1 replay 
+fable_1.html|2|0|timed|1.2|0|6|nolive no timeout fired wrong 0 late200 [] t 166.6 real 6.3 ['notice', 827, -0.05, True, 'page'] bad 1 replay 
+fable_1.html|2|0|timed|1.2|0|7|full no timeout guide wrong 0 late200 [] t 186.7 real 8.7 ['timeout', 488, 0.6, True, 'cat'] bad 0 replay 
+fable_1.html|2|0|timed|1.2|0|7|nolive no timeout settle wrong 0 late200 [(0.6, 'timeout')] t 185.6 real 4.7 ['timeout', 488, 0.6, True, 'cat'] bad 1 replay 
+fable_2.html|2|0|timed|1.2|0|clean OK finish payment screen wrong 0 late200 [] t 141.2 real 172.9  bad 2 replay [True, True]
+fable_2.html|2|0|timed|1.2|0|0|full no timeout read wrong 0 late200 [] t 21.9 real 10.1 ['timeout', 562, 0.08, True, 'page'] bad 0 replay 
+fable_2.html|2|0|timed|1.2|0|0|nolive no timeout settle wrong 0 late200 [] t 20.8 real 5.4 ['timeout', 562, 0.08, True, 'page'] bad 1 replay 
+fable_2.html|2|0|timed|1.2|0|1|full no timeout settle wrong 0 late200 [] t 49.7 real 3.3 ['promo', 651, 0.0, True, 'page'] bad 1 replay 
+fable_2.html|2|0|timed|1.2|0|1|nolive no timeout settle wrong 0 late200 [] t 49.7 real 2.9 ['promo', 651, 0.0, True, 'page'] bad 1 replay 
+fable_2.html|2|0|timed|1.2|0|2|full no timeout fired wrong 0 late200 [] t 68.2 real 5.4 ['notice', 968, -0.05, True, 'cat'] bad 1 replay 
+fable_2.html|2|0|timed|1.2|0|2|nolive no timeout fired wrong 0 late200 [] t 68.2 real 4.5 ['notice', 968, -0.05, True, 'cat'] bad 1 replay 
+fable_2.html|2|0|timed|1.2|0|3|full no timeout rest wrong 0 late200 [] t 82.9 real 8.6 ['promo', 167, 0.6, True, 'cat'] bad 0 replay 
+fable_2.html|2|0|timed|1.2|0|3|nolive no timeout settle wrong 0 late200 [(0.6, 'promo')] t 81.7 real 4.4 ['promo', 167, 0.6, True, 'cat'] bad 1 replay 
+fable_2.html|2|0|timed|1.2|0|4|full no timeout read wrong 0 late200 [] t 90.0 real 8.3 ['promo', 250, 0.3, True, 'cat'] bad 0 replay 
+fable_2.html|2|0|timed|1.2|0|4|nolive no timeout settle wrong 0 late200 [(0.3, 'promo')] t 88.9 real 4.4 ['promo', 250, 0.3, True, 'cat'] bad 1 replay 
+fable_2.html|2|0|timed|1.2|0|5|full no timeout read wrong 0 late200 [] t 109.8 real 11.6 ['notice', 121, 0.15, True, 'add'] bad 0 replay 
+fable_2.html|2|0|timed|1.2|0|5|nolive no timeout settle wrong 0 late200 [] t 108.6 real 7.3 ['notice', 121, 0.15, True, 'add'] bad 1 replay 
+fable_2.html|2|0|timed|1.2|0|6|full no timeout read wrong 0 late200 [] t 122.9 real 12.2 ['notice', 827, 0.08, True, 'cart'] bad 1 replay 
+fable_2.html|2|0|timed|1.2|0|6|nolive no timeout settle wrong 0 late200 [] t 121.8 real 7.6 ['notice', 827, 0.08, True, 'cart'] bad 2 replay 
+fable_2.html|2|0|timed|1.2|0|7|full no timeout fired wrong 0 late200 [] t 139.7 real 3.4 ['timeout', 488, 0.0, True, 'skip offer'] bad 3 replay 
+fable_2.html|2|0|timed|1.2|0|7|nolive no timeout fired wrong 0 late200 [] t 139.7 real 3.0 ['timeout', 488, 0.0, True, 'skip offer'] bad 3 replay 
+fable_3.html|2|0|timed|1.2|0|clean OK finish payment screen wrong 1 late200 [] t 66.8 real 85.9  bad 1 replay [True, True]
+fable_3.html|2|0|timed|1.2|0|0|full no timeout fired wrong 0 late200 [] t 14.6 real 8.3 ['timeout', 562, 0.0, True, 'cat'] bad 1 replay 
+fable_3.html|2|0|timed|1.2|0|0|nolive no timeout fired wrong 0 late200 [] t 14.6 real 6.1 ['timeout', 562, 0.0, True, 'cat'] bad 1 replay 
+fable_3.html|2|0|timed|1.2|0|1|full no timeout fired wrong 1 late200 [] t 22.9 real 5.4 ['promo', 651, -0.05, True, 'item'] bad 1 replay 
+fable_3.html|2|0|timed|1.2|0|1|nolive no timeout fired wrong 1 late200 [] t 22.9 real 4.4 ['promo', 651, -0.05, True, 'item'] bad 1 replay 
+fable_3.html|2|0|timed|1.2|0|2|full no timeout rest wrong 0 late200 [] t 30.9 real 8.3 ['notice', 968, 0.6, True, 'temp'] bad 0 replay 
+fable_3.html|2|0|timed|1.2|0|2|nolive no timeout settle wrong 0 late200 [(0.6, 'notice')] t 29.8 real 5.2 ['notice', 968, 0.6, True, 'temp'] bad 1 replay 
+fable_3.html|2|0|timed|1.2|0|3|full no timeout read wrong 0 late200 [] t 39.8 real 7.7 ['promo', 167, 0.3, True, 'add'] bad 0 replay 
+fable_3.html|2|0|timed|1.2|0|3|nolive no timeout settle wrong 0 late200 [(0.3, 'promo')] t 38.7 real 4.5 ['promo', 167, 0.3, True, 'add'] bad 1 replay 
+fable_3.html|2|0|timed|1.2|0|4|full no timeout read wrong 0 late200 [] t 39.8 real 7.7 ['promo', 250, 0.15, True, 'add'] bad 0 replay 
+fable_3.html|2|0|timed|1.2|0|4|nolive no timeout settle wrong 0 late200 [] t 38.7 real 4.4 ['promo', 250, 0.15, True, 'add'] bad 1 replay 
+fable_3.html|2|0|timed|1.2|0|5|full no timeout read wrong 0 late200 [] t 44.8 real 7.2 ['notice', 121, 0.08, True, 'pay'] bad 0 replay 
+fable_3.html|2|0|timed|1.2|0|5|nolive no timeout settle wrong 0 late200 [] t 43.6 real 3.8 ['notice', 121, 0.08, True, 'pay'] bad 1 replay 
+fable_3.html|2|0|timed|1.2|0|6|full no timeout settle wrong 0 late200 [] t 54.1 real 7.5 ['notice', 827, 0.0, True, 'skip offer'] bad 1 replay 
+fable_3.html|2|0|timed|1.2|0|6|nolive no timeout settle wrong 0 late200 [] t 54.1 real 5.9 ['notice', 827, 0.0, True, 'skip offer'] bad 1 replay 
+fable_3.html|2|0|timed|1.2|0|7|full no timeout fired wrong 1 late200 [] t 65.2 real 7.5 ['timeout', 488, -0.05, True, 'next'] bad 2 replay 
+fable_3.html|2|0|timed|1.2|0|7|nolive no timeout fired wrong 1 late200 [] t 65.2 real 5.7 ['timeout', 488, -0.05, True, 'next'] bad 2 replay 
+fable_4.html|2|0|timed|1.2|0|clean OK finish payment screen wrong 0 late200 [] t 115.2 real 135.2  bad 0 replay [True, True]
+fable_4.html|2|0|timed|1.2|0|0|full no timeout guide wrong 0 late200 [] t 16.6 real 9.9 ['timeout', 562, 0.6, True, 'page'] bad 0 replay 
+fable_4.html|2|0|timed|1.2|0|0|nolive no timeout settle wrong 0 late200 [(0.6, 'timeout')] t 15.5 real 5.4 ['timeout', 562, 0.6, True, 'page'] bad 1 replay 
+fable_4.html|2|0|timed|1.2|0|1|full no timeout rest wrong 0 late200 [] t 29.1 real 12.3 ['promo', 651, 0.3, True, 'cat'] bad 0 replay 
+fable_4.html|2|0|timed|1.2|0|1|nolive no timeout settle wrong 0 late200 [(0.3, 'promo')] t 27.9 real 7.7 ['promo', 651, 0.3, True, 'cat'] bad 1 replay 
+fable_4.html|2|0|timed|1.2|0|2|full no timeout read wrong 0 late200 [] t 51.3 real 10.5 ['notice', 968, 0.15, True, 'cat'] bad 0 replay 
+fable_4.html|2|0|timed|1.2|0|2|nolive no timeout settle wrong 0 late200 [] t 50.2 real 6.1 ['notice', 968, 0.15, True, 'cat'] bad 1 replay 
+fable_4.html|2|0|timed|1.2|0|3|full no timeout read wrong 0 late200 [] t 64.1 real 11.4 ['promo', 167, 0.08, True, 'page'] bad 0 replay 
+fable_4.html|2|0|timed|1.2|0|3|nolive no timeout settle wrong 0 late200 [] t 63.0 real 6.7 ['promo', 167, 0.08, True, 'page'] bad 1 replay 
+fable_4.html|2|0|timed|1.2|0|4|full no timeout fired wrong 0 late200 [] t 81.4 real 4.8 ['promo', 250, 0.0, True, 'cat'] bad 1 replay 
+fable_4.html|2|0|timed|1.2|0|4|nolive no timeout fired wrong 0 late200 [] t 81.4 real 3.7 ['promo', 250, 0.0, True, 'cat'] bad 1 replay 
+fable_4.html|2|0|timed|1.2|0|5|full no timeout fired wrong 0 late200 [] t 87.2 real 5.8 ['notice', 121, -0.05, True, 'item'] bad 1 replay 
+fable_4.html|2|0|timed|1.2|0|5|nolive no timeout fired wrong 0 late200 [] t 87.2 real 4.5 ['notice', 121, -0.05, True, 'item'] bad 1 replay 
+fable_4.html|2|0|timed|1.2|0|6|full no no change possible here  wrong None late200 None t None real None  bad None replay 
+fable_4.html|2|0|timed|1.2|0|6|nolive no no change possible here  wrong None late200 None t None real None  bad None replay 
+fable_4.html|2|0|timed|1.2|0|7|full no timeout read wrong 0 late200 [] t 114.7 real 8.8 ['timeout', 488, 0.3, True, 'pay'] bad 0 replay 
+fable_4.html|2|0|timed|1.2|0|7|nolive no timeout settle wrong 0 late200 [(0.3, 'timeout')] t 113.6 real 4.8 ['timeout', 488, 0.3, True, 'pay'] bad 1 replay 
+neon_1.html|2|0|timed|1.2|0|clean OK finish payment screen wrong 1 late200 [] t 93.3 real 109.9  bad 1 replay [True, True]
+neon_1.html|2|0|timed|1.2|0|0|full no timeout fired wrong 0 late200 [] t 14.3 real 7.7 ['timeout', 562, 0.0, True, 'cat'] bad 1 replay 
+neon_1.html|2|0|timed|1.2|0|0|nolive no timeout fired wrong 0 late200 [] t 14.3 real 6.0 ['timeout', 562, 0.0, True, 'cat'] bad 1 replay 
+neon_1.html|2|0|timed|1.2|0|1|full no timeout fired wrong 0 late200 [] t 21.8 real 7.5 ['promo', 651, -0.05, True, 'temp'] bad 1 replay 
+neon_1.html|2|0|timed|1.2|0|1|nolive no timeout fired wrong 0 late200 [] t 21.8 real 6.2 ['promo', 651, -0.05, True, 'temp'] bad 1 replay 
+neon_1.html|2|0|timed|1.2|0|2|full no timeout rest wrong 1 late200 [] t 32.8 real 9.9 ['notice', 968, 0.6, True, 'decline'] bad 1 replay 
+neon_1.html|2|0|timed|1.2|0|2|nolive no timeout settle wrong 1 late200 [(0.6, 'notice')] t 31.7 real 5.9 ['notice', 968, 0.6, True, 'decline'] bad 2 replay 
+neon_1.html|2|0|timed|1.2|0|3|full no timeout rest wrong 1 late200 [] t 38.9 real 8.6 ['promo', 167, 0.3, True, 'item'] bad 1 replay 
+neon_1.html|2|0|timed|1.2|0|3|nolive no timeout settle wrong 1 late200 [(0.3, 'promo')] t 37.8 real 4.9 ['promo', 167, 0.3, True, 'item'] bad 2 replay 
+neon_1.html|2|0|timed|1.2|0|4|full no timeout read wrong 1 late200 [] t 59.7 real 9.0 ['promo', 250, 0.15, True, 'size'] bad 1 replay 
+neon_1.html|2|0|timed|1.2|0|4|nolive no timeout fired wrong 1 late200 [] t 58.6 real 5.3 ['promo', 250, 0.15, True, 'size'] bad 2 replay 
+neon_1.html|2|0|timed|1.2|0|5|full no timeout read wrong 1 late200 [] t 77.9 real 10.9 ['notice', 121, 0.08, True, 'add'] bad 1 replay 
+neon_1.html|2|0|timed|1.2|0|5|nolive no timeout settle wrong 1 late200 [] t 76.8 real 6.4 ['notice', 121, 0.08, True, 'add'] bad 2 replay 
+neon_1.html|2|0|timed|1.2|0|6|full no timeout fired wrong 1 late200 [] t 86.3 real 6.6 ['notice', 827, 0.0, True, 'pay'] bad 2 replay 
+neon_1.html|2|0|timed|1.2|0|6|nolive no timeout fired wrong 1 late200 [] t 86.3 real 4.9 ['notice', 827, 0.0, True, 'pay'] bad 2 replay 
+neon_1.html|2|0|timed|1.2|0|7|full no timeout fired wrong 1 late200 [] t 91.7 real 3.0 ['timeout', 488, -0.05, True, 'pay'] bad 2 replay 
+neon_1.html|2|0|timed|1.2|0|7|nolive no timeout fired wrong 1 late200 [] t 91.7 real 2.7 ['timeout', 488, -0.05, True, 'pay'] bad 2 replay 
+neon_2.html|2|0|timed|1.2|0|clean no mismatch 온도가 다릅니다 wrong 2 late200 [] t 144.3 real 156.6  bad 2 replay [True, True]
+neon_2.html|2|0|timed|1.2|0|0|full no timeout rest wrong 0 late200 [] t 22.1 real 10.5 ['timeout', 562, 0.6, True, 'cat'] bad 0 replay 
+neon_2.html|2|0|timed|1.2|0|0|nolive no timeout settle wrong 0 late200 [(0.6, 'timeout')] t 21.0 real 6.0 ['timeout', 562, 0.6, True, 'cat'] bad 1 replay 
+neon_2.html|2|0|timed|1.2|0|1|full no timeout read wrong 0 late200 [] t 42.1 real 9.0 ['promo', 651, 0.3, True, 'step'] bad 0 replay 
+neon_2.html|2|0|timed|1.2|0|1|nolive no timeout settle wrong 0 late200 [(0.3, 'promo')] t 41.0 real 5.3 ['promo', 651, 0.3, True, 'step'] bad 1 replay 
+neon_2.html|2|0|timed|1.2|0|2|full no timeout read wrong 0 late200 [] t 55.7 real 8.7 ['notice', 968, 0.15, True, 'size'] bad 0 replay 
+neon_2.html|2|0|timed|1.2|0|2|nolive no timeout settle wrong 0 late200 [] t 54.5 real 4.8 ['notice', 968, 0.15, True, 'size'] bad 1 replay 
+neon_2.html|2|0|timed|1.2|0|3|full no timeout read wrong 1 late200 [] t 77.4 real 9.6 ['promo', 167, 0.08, True, 'cart'] bad 1 replay 
+neon_2.html|2|0|timed|1.2|0|3|nolive no timeout settle wrong 1 late200 [] t 76.3 real 5.0 ['promo', 167, 0.08, True, 'cart'] bad 2 replay 
+neon_2.html|2|0|timed|1.2|0|4|full no timeout settle wrong 1 late200 [] t 98.5 real 7.8 ['promo', 250, 0.0, True, 'page'] bad 2 replay 
+neon_2.html|2|0|timed|1.2|0|4|nolive no timeout settle wrong 1 late200 [] t 98.5 real 6.0 ['promo', 250, 0.0, True, 'page'] bad 2 replay 
+neon_2.html|2|0|timed|1.2|0|5|full no timeout fired wrong 1 late200 [] t 114.9 real 6.5 ['notice', 121, -0.05, True, 'step'] bad 2 replay 
+neon_2.html|2|0|timed|1.2|0|5|nolive no timeout fired wrong 1 late200 [] t 114.9 real 5.2 ['notice', 121, -0.05, True, 'step'] bad 2 replay 
+neon_2.html|2|0|timed|1.2|0|6|full no timeout rest wrong 1 late200 [] t 123.4 real 9.3 ['notice', 827, 0.6, True, 'size'] bad 1 replay 
+neon_2.html|2|0|timed|1.2|0|6|nolive no timeout settle wrong 1 late200 [(0.6, 'notice')] t 122.3 real 5.3 ['notice', 827, 0.6, True, 'size'] bad 2 replay 
+neon_2.html|2|0|timed|1.2|0|7|full no timeout read wrong 2 late200 [] t 141.6 real 10.0 ['timeout', 488, 0.3, True, 'cart'] bad 2 replay 
+neon_2.html|2|0|timed|1.2|0|7|nolive no timeout settle wrong 2 late200 [(0.3, 'timeout')] t 140.5 real 5.4 ['timeout', 488, 0.3, True, 'cart'] bad 3 replay 
+neon_3.html|2|0|timed|1.2|0|clean no lost no way to pay wrong 2 late200 [] t 57.3 real 76.7  bad 2 replay [True, True]
+neon_3.html|2|0|timed|1.2|0|0|full no timeout fired wrong 0 late200 [] t 11.5 real 4.9 ['timeout', 562, -0.05, True, 'cat'] bad 1 replay 
+neon_3.html|2|0|timed|1.2|0|0|nolive no timeout fired wrong 0 late200 [] t 11.5 real 3.7 ['timeout', 562, -0.05, True, 'cat'] bad 1 replay 
+neon_3.html|2|0|timed|1.2|0|1|full no timeout guide wrong 0 late200 [] t 18.6 real 8.8 ['swap', 914, 0.6, True, 'item'] bad 0 replay 
+neon_3.html|2|0|timed|1.2|0|1|nolive no timeout fired wrong 1 late200 [(0.6, 'swap')] t 17.5 real 4.4 ['swap', 914, 0.6, True, 'item'] bad 1 replay 
+neon_3.html|2|0|timed|1.2|0|2|full no timeout guide wrong 0 late200 [] t 18.6 real 8.0 ['notice', 968, 0.3, True, 'item'] bad 0 replay 
+neon_3.html|2|0|timed|1.2|0|2|nolive no timeout fired wrong 0 late200 [(0.3, 'notice')] t 17.5 real 4.4 ['notice', 968, 0.3, True, 'item'] bad 1 replay 
+neon_3.html|2|0|timed|1.2|0|3|full no timeout read wrong 0 late200 [] t 30.5 real 7.2 ['promo', 167, 0.15, True, 'size'] bad 0 replay 
+neon_3.html|2|0|timed|1.2|0|3|nolive no timeout settle wrong 0 late200 [] t 29.3 real 3.6 ['promo', 167, 0.15, True, 'size'] bad 1 replay 
+neon_3.html|2|0|timed|1.2|0|4|full no timeout read wrong 0 late200 [] t 30.5 real 7.1 ['promo', 250, 0.08, True, 'size'] bad 0 replay 
+neon_3.html|2|0|timed|1.2|0|4|nolive no timeout settle wrong 0 late200 [] t 29.3 real 3.8 ['promo', 250, 0.08, True, 'size'] bad 1 replay 
+neon_3.html|2|0|timed|1.2|0|5|full no timeout fired wrong 0 late200 [] t 37.1 real 4.3 ['notice', 121, 0.0, True, 'add'] bad 1 replay 
+neon_3.html|2|0|timed|1.2|0|5|nolive no timeout fired wrong 0 late200 [] t 37.1 real 3.6 ['notice', 121, 0.0, True, 'add'] bad 1 replay 
+neon_3.html|2|0|timed|1.2|0|6|full no timeout fired wrong 0 late200 [] t 37.1 real 4.3 ['notice', 827, -0.05, True, 'add'] bad 1 replay 
+neon_3.html|2|0|timed|1.2|0|6|nolive no timeout fired wrong 0 late200 [] t 37.1 real 3.6 ['notice', 827, -0.05, True, 'add'] bad 1 replay 
+neon_3.html|2|0|timed|1.2|0|7|full no timeout guide wrong 1 late200 [] t 50.9 real 10.9 ['timeout', 488, 0.6, True, 'pay'] bad 1 replay 
+neon_3.html|2|0|timed|1.2|0|7|nolive no timeout settle wrong 1 late200 [(0.6, 'timeout')] t 49.7 real 6.3 ['timeout', 488, 0.6, True, 'pay'] bad 2 replay 
+neon_4.html|2|0|timed|1.2|0|clean no lost item not found wrong 1 late200 [] t 126.7 real 147.0  bad 2 replay [True, True]
+neon_4.html|2|0|timed|1.2|0|0|full no timeout read wrong 0 late200 [] t 16.8 real 12.4 ['timeout', 562, 0.08, True, 'togo'] bad 0 replay 
+neon_4.html|2|0|timed|1.2|0|0|nolive no timeout settle wrong 0 late200 [] t 15.7 real 6.7 ['timeout', 562, 0.08, True, 'togo'] bad 1 replay 
+neon_4.html|2|0|timed|1.2|0|1|full no timeout fired wrong 1 late200 [] t 34.1 real 5.8 ['promo', 651, 0.0, True, 'cat'] bad 2 replay 
+neon_4.html|2|0|timed|1.2|0|1|nolive no timeout fired wrong 1 late200 [] t 34.1 real 4.5 ['promo', 651, 0.0, True, 'cat'] bad 2 replay 
+neon_4.html|2|0|timed|1.2|0|2|full no timeout fired wrong 1 late200 [] t 50.9 real 4.7 ['notice', 968, -0.05, True, 'page'] bad 2 replay 
+neon_4.html|2|0|timed|1.2|0|2|nolive no timeout fired wrong 1 late200 [] t 50.9 real 3.7 ['notice', 968, -0.05, True, 'page'] bad 2 replay 
+neon_4.html|2|0|timed|1.2|0|3|full no timeout guide wrong 1 late200 [] t 68.0 real 7.9 ['promo', 167, 0.6, True, 'cat'] bad 1 replay 
+neon_4.html|2|0|timed|1.2|0|3|nolive no timeout settle wrong 1 late200 [(0.6, 'promo')] t 66.9 real 4.1 ['promo', 167, 0.6, True, 'cat'] bad 2 replay 
+neon_4.html|2|0|timed|1.2|0|4|full no timeout read wrong 1 late200 [] t 73.0 real 7.7 ['promo', 250, 0.3, True, 'cat'] bad 1 replay 
+neon_4.html|2|0|timed|1.2|0|4|nolive no timeout settle wrong 1 late200 [(0.3, 'promo')] t 71.9 real 4.0 ['promo', 250, 0.3, True, 'cat'] bad 2 replay 
+neon_4.html|2|0|timed|1.2|0|5|full no timeout read wrong 1 late200 [] t 95.3 real 11.4 ['notice', 121, 0.15, True, 'cat'] bad 2 replay 
+neon_4.html|2|0|timed|1.2|0|5|nolive no timeout settle wrong 1 late200 [] t 94.1 real 6.3 ['notice', 121, 0.15, True, 'cat'] bad 3 replay 
+neon_4.html|2|0|timed|1.2|0|6|full no timeout read wrong 1 late200 [] t 105.0 real 12.5 ['notice', 827, 0.08, True, 'page'] bad 2 replay 
+neon_4.html|2|0|timed|1.2|0|6|nolive no timeout settle wrong 1 late200 [] t 103.8 real 7.0 ['notice', 827, 0.08, True, 'page'] bad 3 replay 
+neon_4.html|2|0|timed|1.2|0|7|full no timeout settle wrong 1 late200 [] t 119.3 real 5.0 ['timeout', 488, 0.0, True, 'cat'] bad 3 replay 
+neon_4.html|2|0|timed|1.2|0|7|nolive no timeout settle wrong 1 late200 [] t 119.3 real 3.9 ['timeout', 488, 0.0, True, 'cat'] bad 3 replay 

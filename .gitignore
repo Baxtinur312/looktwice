@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+*.mp4
+*.mov
+*.pkl
+*.wav
+sem/e5s_int8.onnx
+sem/tokenizer.json
+models/korean_PP-OCRv5_mobile_rec_onnx_inference.onnx
+runs/try*.jsonl
+runs/sample*.jsonl

@@ -1,0 +1,9 @@
+numpy
+opencv-python-headless
+onnxruntime
+pyclipper
+pyyaml
+rapidfuzz
+pillow
+playwright
+tokenizers

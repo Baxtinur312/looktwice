@@ -1,0 +1,211 @@
+{
+ "orders_n": 96,
+ "orders_missing": 0,
+ "orders_ok": 59,
+ "orders_pct": 61.5,
+ "orders_ci": "51 to 71%",
+ "pages": {
+  "astra_1.html": [
+   7,
+   8
+  ],
+  "astra_2.html": [
+   8,
+   8
+  ],
+  "astra_3.html": [
+   8,
+   8
+  ],
+  "astra_4.html": [
+   0,
+   8
+  ],
+  "fable_1.html": [
+   8,
+   8
+  ],
+  "fable_2.html": [
+   2,
+   8
+  ],
+  "fable_3.html": [
+   8,
+   8
+  ],
+  "fable_4.html": [
+   8,
+   8
+  ],
+  "neon_1.html": [
+   6,
+   8
+  ],
+  "neon_2.html": [
+   0,
+   8
+  ],
+  "neon_3.html": [
+   0,
+   8
+  ],
+  "neon_4.html": [
+   4,
+   8
+  ]
+ },
+ "page_min": 0,
+ "false_ok": 0,
+ "presses": 837,
+ "wrong": 105,
+ "late_any": 1,
+ "late200": 0,
+ "late200_wrong": 0,
+ "squeezes": 898,
+ "squeezes_unchanged": 692,
+ "false_refused": 10,
+ "false_pct": 1.45,
+ "false_why": {
+  "refused: not ready": 8,
+  "refused: outside the button": 1,
+  "refused: pen not clear": 1
+ },
+ "refused_changed": 51,
+ "false_stops": 80,
+ "t_med": 95,
+ "t_p95": 209,
+ "ends": {
+  "correct": 59,
+  "lost: item not found": 19,
+  "lost: size not offered": 7,
+  "mismatch: 온도가 다릅니다": 3,
+  "lost: same press repeated": 2,
+  "lost: no way to pay": 5,
+  "unverified: basket not confirmed": 1
+ },
+ "orders_changes": 95,
+ "pair_n": 48,
+ "pair_missing": 0,
+ "pair_full_ok": 28,
+ "pair_off_ok": 23,
+ "pair_full_wrong": 52,
+ "pair_off_wrong": 79,
+ "pair_off_false_ok": 0,
+ "timed_planned": 192,
+ "timed_void": 1,
+ "timed_void_why": {
+  "no change possible here": 1
+ },
+ "timed_invalid": 0,
+ "timed_n": 191,
+ "timed_bad_off": 191,
+ "timed_bad_on": 68,
+ "timed_bad_on_counted": 68,
+ "timed_cut": 64.4,
+ "timed_early_n": 128,
+ "timed_early_off": 128,
+ "timed_early_on": 5,
+ "timed_early_invalid": 0,
+ "timed_early_cut": 96.1,
+ "timed_tail_n": 63,
+ "timed_tail_off": 63,
+ "timed_tail_on": 63,
+ "timed_late200": 0,
+ "timed_late200_wrong": 0,
+ "timed_by_offset": {
+  "0.6": [
+   33,
+   33,
+   0
+  ],
+  "0.3": [
+   32,
+   32,
+   0
+  ],
+  "0.15": [
+   31,
+   31,
+   0
+  ],
+  "0.08": [
+   32,
+   32,
+   5
+  ],
+  "0.0": [
+   31,
+   31,
+   31
+  ],
+  "-0.05": [
+   32,
+   32,
+   32
+  ]
+ },
+ "timed_by_kind": {
+  "timeout": [
+   48,
+   48,
+   19
+  ],
+  "promo": [
+   93,
+   93,
+   30
+  ],
+  "notice": [
+   47,
+   47,
+   18
+  ],
+  "swap": [
+   2,
+   2,
+   0
+  ],
+  "soldout": [
+   1,
+   1,
+   1
+  ]
+ },
+ "replay_same": [
+  48,
+  48
+ ],
+ "code": [
+  "044e71a41397"
+ ],
+ "pass": {
+  "1 orders correct": false,
+  "2 no false correct": true,
+  "3 no press on a screen changed 200 ms or longer": true,
+  "4 at least 80% fewer wrong presses, changes starting 80 ms or more before the relay": true,
+  "5 at most 5% refused without a change": true
+ },
+ "wrong_split": {
+  "none": 57,
+  "step": 46,
+  "other": 2
+ },
+ "wrong_with_late_change": 1,
+ "orders_ok_clean": 42,
+ "early_off_empty": 121,
+ "early_off_other": 7,
+ "early_on_empty": 5,
+ "early_on_other": 0,
+ "timed_kinds": {
+  "timeout": 48,
+  "promo": 93,
+  "notice": 47,
+  "swap": 2,
+  "soldout": 1
+ },
+ "early_avoided": {
+  "no new press": 123
+ },
+ "fail_with_basket": 11,
+ "fail_wrong_temp": 6
+}

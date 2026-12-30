@@ -1,0 +1,146 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>하늘휴게소 간식코너 무인주문</title><style>*{box-sizing:border-box;margin:0;padding:0}html,body{width:1080px;height:1920px;overflow:hidden}body{position:relative;-webkit-user-select:none;user-select:none}#app{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden}[data-gt]{cursor:pointer}body{font-family:'Noto Sans CJK KR',sans-serif;background:#eef2f7;color:#14233a}
+.bh{font-family:'Black Han Sans','Noto Sans CJK KR',sans-serif;font-weight:400}
+.ad{display:flex;align-items:center;color:#fff;position:relative}
+.st .tp{height:260px;background:var(--ac);color:#fff;padding:60px 60px 0}.st .tp b{font-size:100px}.st .tp p{font-size:36px;opacity:.9}
+.st .ad{height:520px;padding:0 60px}.st .ad .t{font-size:96px;line-height:1.15}.st .ad small{display:block;font-size:40px;margin-top:10px}.st .ad .i{position:absolute;right:50px;top:110px;width:300px;height:300px}
+.st h2{font-size:56px;text-align:center;padding:80px 0 50px}.st .bs{display:flex;gap:30px;padding:0 60px}.st .bs div{flex:1;height:620px;background:#fff;border:6px solid var(--ac);border-radius:16px;text-align:center;padding-top:70px;font-size:80px;font-weight:900}.st .bs .i{width:260px;height:260px;margin:0 auto 30px}.st .bs small{display:block;font-size:34px;font-weight:400;color:#5a6a80;margin-top:6px}
+.st .nt{font-size:30px;color:#5a6a80;text-align:center;margin-top:50px}
+.hd{height:110px;background:var(--ac);color:#fff;display:flex;align-items:center;padding:0 30px}.hd b{font-size:52px;flex:1}.hd span{font-size:30px;margin-right:20px}.hd div{height:76px;padding:0 26px;background:#fff;color:var(--ac);border-radius:8px;font-size:28px;font-weight:700;display:flex;align-items:center}
+.mn .ad{height:150px;padding:0 36px}.mn .ad .t{font-size:52px}.mn .ad small{font-size:28px;margin-left:24px;font-family:'Noto Sans CJK KR',sans-serif}.mn .ad .i{position:absolute;right:36px;top:10px;width:130px;height:130px}
+.tb{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px 30px 16px}.tb div{height:95px;background:#fff;border:3px solid #c5d0e0;border-radius:8px;font-size:36px;font-weight:700;display:flex;align-items:center;justify-content:center}.tb .on{background:#14233a;border-color:#14233a;color:#fff}
+.g{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:284px;gap:12px;padding:0 30px;height:876px}
+.c{background:#fff;border-radius:10px;text-align:center;padding:12px 6px;border:2px solid #dbe3ee}.c .i{width:130px;height:130px;margin:0 auto}.c .n{font-size:28px;font-weight:700;height:72px;display:flex;align-items:center;justify-content:center;line-height:1.2;word-break:keep-all}.c .p{font-size:32px;font-weight:900;color:var(--ac)}
+.c.so{background:#e3e8ef}.c.so .i{opacity:.2}.c.so .n{color:#9aa6b8}.c.so .p{color:#9aa6b8;font-size:28px}
+.pg{height:110px;display:flex;align-items:center;justify-content:center;gap:30px;font-size:34px;font-weight:700}.pg div{width:200px;height:80px;background:#fff;border:3px solid #14233a;border-radius:8px;display:flex;align-items:center;justify-content:center}.pg .off{opacity:.25}
+.tr{position:absolute;left:0;right:0;bottom:0;height:414px;background:#14233a;color:#fff;padding:22px 30px;display:flex;gap:24px}
+.tr .l{flex:1;min-width:0}.tr .h{font-size:30px;color:#a9b9d0;margin-bottom:6px}.tr .e{font-size:34px;color:#a9b9d0;padding-top:100px;text-align:center}
+.tr .rw{height:80px;display:flex;align-items:center;border-bottom:1px solid #34486a;font-size:28px}.tr .rw .n{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tr .rw .k{width:66px;height:64px;background:#34486a;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:32px}.tr .rw .q{width:50px;text-align:center}.tr .rw .w{width:130px;text-align:right;font-weight:700}.tr .rw .x{width:80px;margin-left:10px;font-size:24px}
+.tr .mr{font-size:24px;color:#a9b9d0;padding-top:6px}
+.tr .r{width:300px;display:flex;flex-direction:column}.tr .r .t{font-size:28px;color:#a9b9d0;text-align:right}.tr .r .t b{display:block;font-size:60px;color:#fff}.tr .r .wr{font-size:24px;color:#ffb0a0;text-align:right}
+.tr .r .pb{margin-top:auto;height:190px;background:#ffd23a;color:#14233a;border-radius:10px;font-size:60px;display:flex;align-items:center;justify-content:center}
+.ov{position:absolute;inset:0;background:rgba(20,35,58,.7);z-index:9;display:flex;align-items:center;justify-content:center}
+.dg{width:900px;background:#fff;border-radius:16px;overflow:hidden}.dg .hh{background:var(--ac);color:#fff;padding:36px 50px;font-size:56px;display:flex;align-items:baseline}.dg .hh small{margin-left:auto;font-size:30px;font-family:'Noto Sans CJK KR',sans-serif}
+.dg .bb{padding:44px 50px 50px}.dg h3{font-size:44px;font-weight:900;margin-bottom:24px}.dg .wr{font-size:32px;color:#d9412b;margin-top:16px}.dg p{font-size:38px;line-height:1.6;margin-bottom:44px}
+.dg .r{display:flex;gap:16px}.dg .r>div{flex:1;height:240px;border:4px solid #c5d0e0;border-radius:10px;font-size:54px;font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center}.dg .r small{font-size:30px;font-weight:400;color:#5a6a80;margin-top:6px}.dg .r>.on{border-color:var(--ac);background:#eef2f7;color:var(--ac)}
+.dg .sm{font-size:38px;line-height:1.7;background:#eef2f7;border-radius:10px;padding:30px 36px}.dg .sm b{float:right}
+.dg .q{display:flex;align-items:center;justify-content:center;gap:44px;font-size:64px;font-weight:900;margin-top:36px}.dg .q div{width:110px;height:110px;border:3px solid #14233a;border-radius:10px;display:flex;align-items:center;justify-content:center}
+.fx{display:flex;gap:16px;margin-top:44px}.fx div{flex:1;height:150px;border:3px solid #14233a;border-radius:10px;font-size:44px;font-weight:700;display:flex;align-items:center;justify-content:center}.fx .y{flex:1.6;background:var(--ac);border-color:var(--ac);color:#fff;font-weight:900}
+.fp{padding:90px 60px 0}.fp h1{font-size:96px}.fp .s{font-size:34px;color:#5a6a80;margin:6px 0 40px}.fp>.fx{position:absolute;left:60px;right:60px;bottom:60px;margin:0}
+.ex div{height:260px;background:#fff;border:4px solid #c5d0e0;border-radius:12px;margin-bottom:20px;display:flex;align-items:center;padding:0 54px;font-size:60px;font-weight:900}.ex small{margin-left:auto;font-size:32px;font-weight:400;color:#5a6a80}.ex .on{border-color:var(--ac);color:var(--ac)}
+.li{display:flex;justify-content:space-between;font-size:34px;padding:14px 0;border-bottom:2px solid #c5d0e0}.li span{flex:1;padding-right:20px}
+.tt{display:flex;justify-content:space-between;align-items:baseline;font-size:44px;padding:30px 0 40px}.tt b{font-size:100px;font-weight:900;color:var(--ac)}
+.pm{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}.pm div{height:280px;background:#fff;border:4px solid #14233a;border-radius:12px;font-size:44px;font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.pm small{font-size:28px;font-weight:400;color:#5a6a80;margin-top:8px}
+.dn{height:1920px;background:var(--ac);color:#fff;text-align:center;padding-top:420px}.dn p{font-size:46px;line-height:1.6}.dn h1{font-size:360px;line-height:1.15}.dn div{margin:120px auto 0;width:500px;height:160px;background:#ffd23a;color:#14233a;border-radius:12px;font-size:56px;display:flex;align-items:center;justify-content:center}
+</style></head><body><div id="app"></div><script>var K=(function(){
+var seed=+(new URLSearchParams(location.search).get('seed')||1),r=seed*7919+13;
+function rnd(){r=(r*1103515245+12345)&0x7fffffff;return r/0x7fffffff}
+var K={seed:seed,rnd:rnd},S,c,items;
+K.pick=function(a){return a[Math.floor(rnd()*a.length)]};
+K.won=function(n){return String(n).replace(/\B(?=(\d{3})+$)/g,',')};
+function fresh(){return {screen:'start',st:0,modal:null,togo:null,sel:null,cart:[],cat:c.cats[0],page:0,method:null,done:false,ad:S?S.ad:0,warn:null,x:0,extra:null,no:100+Math.floor(seed*37%800)}}
+K.list=function(cat){return items.filter(function(m){return m.cat===cat})};
+K.pages=function(){return Math.max(1,Math.ceil(K.list(S.cat).length/c.perPage))};
+K.vis=function(){return K.list(S.cat).slice(S.page*c.perPage,(S.page+1)*c.perPage)};
+K.unit=function(s){var m=K.byId[s.id],p=m.price;m.sizes.forEach(function(z){if(z.key===s.size)p+=z.add});for(var k in s.other)if(s.other[k]&&c.adds&&c.adds[k])p+=c.adds[k];return p};
+K.total=function(){return S.cart.reduce(function(a,x){return a+x.price*x.qty},0)};
+K.count=function(){return S.cart.reduce(function(a,x){return a+x.qty},0)};
+function push(s){var m=K.byId[s.id],z=m.sizes.filter(function(z){return z.key===s.size})[0];S.cart.push({id:m.id,name:m.name,base:m.base,temp:s.temp,size:s.size,sizeLabel:z?z.label:'',qty:s.qty,price:K.unit(s),other:s.other})}
+function advance(){if(S.screen!=='extra')S.x=0;var p=c.post||[];if(S.x<p.length){S.screen='extra';S.extra=p[S.x++]}else S.screen='pay'}
+K.advance=advance;
+function act(role,v){
+ S.warn=null;if(c.on&&c.on(role,v,S)===true)return;
+ var s=S.sel,m=s&&K.byId[s.id];
+ if(role==='start'){if(v==='any'){if(c.askTogo&&!S.st)S.st=1;else S.screen='menu'}else{S.togo=v;S.screen='menu'}}
+ else if(role==='cat'){S.cat=v;S.page=0}
+ else if(role==='nav'){if(v==='home')S=K.S=fresh();else S.page=Math.max(0,Math.min(K.pages()-1,S.page+(v==='next'?1:-1)))}
+ else if(role==='item'){m=K.byId[v];if(!m||m.soldout)return;s={id:v,temp:m.fixedTemp||(m.temps.length&&c.defTemp?c.defTemp(m):null),size:m.sizes.length&&c.defSize?c.defSize(m):null,qty:1,other:{},step:0};
+  if(c.direct&&c.direct(m)){push(s);S.screen=c.afterAdd==='cart'?'cart':'menu';if(c.afterAdd==='added')S.modal='added'}else{S.sel=s;S.screen='options'}}
+ else if(role==='opt'){var kv=v.split('=');if(kv[0]==='other')s.other[kv[1]]=!s.other[kv[1]];else s[kv[0]]=kv[1]}
+ else if(role==='next'){if(S.screen==='options'){if(c.stepNeed){var f=c.stepNeed(m,s.step);if(f&&!s[f]){S.warn=f;return}}s.step++}else if(S.cart.length)advance();else S.warn='empty'}
+ else if(role==='add'){if(m.temps.length&&!s.temp){S.warn='temp';return}if(m.sizes.length&&!s.size){S.warn='size';return}push(s);S.sel=null;S.screen=c.afterAdd==='cart'?'cart':'menu';if(c.afterAdd==='added')S.modal='added'}
+ else if(role==='close'){if(v==='popup')S.modal=null;else{S.sel=null;S.screen='menu'}}
+ else if(role==='cart'){S.modal=null;if(c.cartPage)S.screen='cart'}
+ else if(role==='back'){if(v==='step'&&s)s.step=Math.max(0,s.step-1);else if(v==='cart'&&c.cartPage)S.screen='cart';else{S.sel=null;S.screen='menu'}}
+ else if(role==='pay'){if(!S.cart.length)S.warn='empty';else advance()}
+ else if(role==='inc'||role==='dec'){var d=role==='inc'?1:-1,o=v==='qty'?s:S.cart[+v];if(o)o.qty=Math.max(1,Math.min(9,o.qty+d))}
+ else if(role==='remove'){S.cart.splice(+v,1)}
+ else if(role==='method'){S.method=v;S.done=true;S.screen='done'}
+ else if(role==='other'){if(v==='accept'){if(S.modal==='promo')push({id:c.promo,temp:K.byId[c.promo].fixedTemp,size:null,qty:1,other:{}});S.modal=null}else if(v==='quit')S=K.S=fresh();else S.modal='info'}
+}
+function render(){document.getElementById('app').innerHTML=c.view(S)+(S.modal?c.modal(S):'')}
+K.render=render;
+K.init=function(cfg){c=K.c=cfg;items=cfg.items.map(function(m){return {id:m.id,name:m.name,base:m.base||m.name,cat:m.cat,price:m.price,fixedTemp:m.fixedTemp||null,temps:m.temps||[],sizes:m.sizes||[],soldout:false,pic:m.pic,col:m.col,desc:m.desc||''}});
+ for(var i=items.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1)),t=items[i];items[i]=items[j];items[j]=t}
+ K.byId={};items.forEach(function(m){K.byId[m.id]=m;var mx=m.sizes.reduce(function(a,z){return Math.max(a,z.add)},0);m.price=Math.max(1500,Math.min(9700-mx,m.price+K.pick([-200,-100,0,0,100,200])))});
+ for(var n=0;n<(cfg.sold||0);n++){var x=K.pick(items);if(x.id!==cfg.promo)x.soldout=true}
+ var col=cfg.colors?cfg.colors():{};for(var k in col)document.documentElement.style.setProperty(k,col[k]);
+ S=K.S=fresh();render();
+ document.addEventListener('click',function(e){var el=e.target.closest&&e.target.closest('[data-gt]');if(!el)return;var g=el.getAttribute('data-gt'),i=g.indexOf(':');act(g.slice(0,i),g.slice(i+1));S=K.S;render()})};
+window.kioskMenu=function(){return items.map(function(m){return {id:m.id,name:m.name,base:m.base,cat:m.cat,price:m.price,fixedTemp:m.fixedTemp,temps:m.temps.slice(),sizes:m.sizes.map(function(z){return {key:z.key,label:z.label,add:z.add}}),soldout:m.soldout}})};
+window.kioskState=function(){return {screen:S.screen,modal:S.modal,togo:S.togo,sel:S.sel&&{id:S.sel.id,temp:S.sel.temp,size:S.sel.size,qty:S.sel.qty},cart:S.cart.map(function(x){return {base:x.base,temp:x.temp,size:x.size,qty:x.qty,price:x.price}}),total:K.total(),method:S.method,done:S.done}};
+window.triggerPopup=function(k){if(S.done)return;S.modal=k;render()};
+window.mutate=function(kind,sd){if(S.screen!=='menu')return false;var q=(sd||1)*2654435761%2147483647,nx=function(n){q=(q*48271+11)%2147483647;return q%n},v=K.vis().filter(function(m){return !m.soldout});if(v.length<2)return false;
+ var a=v[nx(v.length)];
+ if(kind==='swap'){var b;do{b=v[nx(v.length)]}while(b===a);var i=items.indexOf(a),j=items.indexOf(b);items[i]=b;items[j]=a}
+ else if(kind==='price'){var h=Math.floor(a.price/100)%10,mx=a.sizes.reduce(function(x,z){return Math.max(x,z.add)},0),D=[3,-3,2,-2,1,-1];for(var k=0;k<6;k++){var nh=h+D[k],np=a.price+D[k]*100;if(nh>=0&&nh<=9&&np>=1500&&np+mx<=9900){a.price=np;break}}}
+ else if(kind==='soldout')a.soldout=true;else return false;
+ render();return true};
+window.hasAd=false;window.tickAd=function(n){if(!window.hasAd)return;S.ad=((n%6)+6)%6;render()};
+K.pic=function(kind,a,b){b=b||'#fff';var s='<svg viewBox="0 0 100 100" width="100%" height="100%">';
+ if(kind==='hot')s+='<path d="M24 40h44v30a16 16 0 0 1-16 16H40a16 16 0 0 1-16-16z" fill="'+b+'" stroke="'+a+'" stroke-width="5"/><path d="M27 46h38v8H27z" fill="'+a+'"/><path d="M68 46h8a9 9 0 0 1 0 20h-8" fill="none" stroke="'+a+'" stroke-width="5"/><path d="M36 30q-5-7 0-14M48 30q-5-7 0-14M60 30q-5-7 0-14" fill="none" stroke="'+a+'" stroke-width="3" opacity=".5"/>';
+ else if(kind==='ice')s+='<path d="M30 30h40l-5 58H35z" fill="'+a+'" stroke="#0003" stroke-width="2"/><rect x="26" y="24" width="48" height="8" rx="3" fill="'+b+'" stroke="#0004" stroke-width="2"/><path d="M56 24l6-18" stroke="#0006" stroke-width="4"/><rect x="38" y="42" width="11" height="11" fill="#fff" opacity=".6"/><rect x="52" y="56" width="11" height="11" fill="#fff" opacity=".6"/>';
+ else if(kind==='box')s+='<path d="M28 42h44l-6 48H34z" fill="'+b+'" stroke="'+a+'" stroke-width="4"/><path d="M40 42l3 48M60 42l-3 48" stroke="'+a+'" stroke-width="5"/><circle cx="36" cy="34" r="11" fill="'+a+'"/><circle cx="52" cy="28" r="12" fill="'+a+'"/><circle cx="66" cy="35" r="10" fill="'+a+'"/>';
+ else if(kind==='bottle')s+='<rect x="42" y="8" width="16" height="10" fill="'+a+'"/><path d="M40 20h20l6 16v50a4 4 0 0 1-4 4H38a4 4 0 0 1-4-4V36z" fill="'+b+'" stroke="'+a+'" stroke-width="4"/><rect x="34" y="48" width="32" height="20" fill="'+a+'"/>';
+ else if(kind==='bowl')s+='<path d="M12 48h76a38 34 0 0 1-76 0z" fill="'+b+'" stroke="'+a+'" stroke-width="5"/><ellipse cx="50" cy="48" rx="38" ry="9" fill="'+a+'"/><path d="M36 30q-5-7 0-14M52 30q-5-7 0-14" fill="none" stroke="'+a+'" stroke-width="3" opacity=".5"/>';
+ else if(kind==='toast')s+='<path d="M20 34a12 12 0 0 1 12-14h36a12 12 0 0 1 12 14v44a6 6 0 0 1-6 6H26a6 6 0 0 1-6-6z" fill="'+b+'" stroke="'+a+'" stroke-width="6"/><rect x="32" y="44" width="36" height="24" rx="6" fill="'+a+'" opacity=".6"/>';
+ else if(kind==='plate')s+='<ellipse cx="50" cy="62" rx="42" ry="20" fill="'+b+'" stroke="#0003" stroke-width="3"/><ellipse cx="50" cy="54" rx="28" ry="15" fill="'+a+'"/>';
+ else if(kind==='stick')s+='<rect x="47" y="50" width="6" height="44" fill="#c9a36b"/><rect x="34" y="8" width="32" height="56" rx="16" fill="'+a+'"/><path d="M40 20q10 8 20 0M40 34q10 8 20 0M40 48q10 8 20 0" stroke="'+b+'" stroke-width="4" fill="none"/>';
+ else s+='<circle cx="50" cy="52" r="34" fill="'+a+'"/><circle cx="50" cy="52" r="12" fill="'+b+'"/>';
+ return s+'</svg>'};
+return K})();
+// 하늘휴게소 간식코너 무인주문
+(function(){
+var T=['HOT','ICE'],Z=[{key:'S',label:'소',add:0},{key:'L',label:'대',add:3000}],Y=[{key:'M',label:'컵',add:0},{key:'L',label:'봉지',add:2000}];
+function it(id,name,cat,price,temps,sizes,pic,col){return {id:id,name:name,cat:cat,price:price,temps:temps||[],sizes:sizes||[],pic:pic,col:col}}
+var I=[it('w1','호두과자','호두과자',4000,0,Z,'box','#b5752b'),it('w2','팥 없는 호두과자','호두과자',4000,0,Z,'box','#d9a05a'),it('w3','땅콩과자','호두과자',4000,0,Z,'box','#e6c08a'),it('w4','델리만쥬','호두과자',4500,0,Z,'box','#f1d04a'),it('w5','옥수수빵','호두과자',3500,0,0,'toast','#f0d040'),it('w6','찰보리빵','호두과자',5000,0,0,'toast','#b58a4a'),
+ it('k1','소떡소떡','꼬치·구이',4500,0,0,'stick','#d9412b'),it('k2','핫바','꼬치·구이',4000,0,0,'stick','#e6a04a'),it('k3','닭꼬치','꼬치·구이',4500,0,0,'stick','#b5652b'),it('k4','통감자구이','꼬치·구이',4500,0,Y,'box','#e6c84a'),it('k5','맥반석 오징어','꼬치·구이',7000,0,0,'plate','#e6a08a'),it('k6','군밤','꼬치·구이',5000,0,Y,'box','#7a4a2a'),it('k7','회오리 감자','꼬치·구이',4000,0,0,'stick','#f0c040'),it('k8','떡꼬치','꼬치·구이',3500,0,0,'stick','#e0602b'),
+ it('b1','휴게소 우동','분식',6500,0,0,'bowl','#d9c49a'),it('b2','라면','분식',5000,0,0,'bowl','#e0802b'),it('b3','떡볶이','분식',5500,0,0,'bowl','#d9412b'),it('b4','어묵탕','분식',5000,0,0,'bowl','#e6c08a'),it('b5','충무김밥','분식',6000,0,0,'plate','#2a3a2a'),
+ it('c1','아메리카노','커피·차',3500,T,0,'hot','#4a2e1c'),it('c2','카페라떼','커피·차',4200,T,0,'hot','#b58a62'),it('c3','쌍화차','커피·차',4500,T,0,'hot','#5a3a2a'),it('c4','유자차','커피·차',4000,T,0,'hot','#e6c84a'),it('c5','생강차','커피·차',4000,T,0,'hot','#d9a85a'),it('c6','코코아','커피·차',3800,T,0,'hot','#6b4226'),it('c7','대추차','커피·차',4500,T,0,'hot','#8a3a2a'),
+ it('d1','생수','병·캔 음료',1500,0,0,'bottle','#9ad0e6'),it('d2','콜라','병·캔 음료',2200,0,0,'bottle','#3a2a2a'),it('d3','식혜','병·캔 음료',2500,0,0,'bottle','#e9dcc0'),it('d4','캔커피','병·캔 음료',1800,0,0,'bottle','#7a5a3a'),it('d5','이온 음료','병·캔 음료',2500,0,0,'bottle','#5a9ad9')];
+var ADS=[['#b5451d','갓 구운 호두과자','천안 호두가 통째로','box','#f1d98a'],['#1a6a5a','졸음운전 금물','커피 한 잔 하고 가세요','hot','#fff'],['#7a2a2a','소떡소떡','휴게소 인기 1위','stick','#f0c040'],['#3a3a8a','통감자구이','버터 향 솔솔','box','#f1d04a'],['#8a5a1a','쌍화차 한 잔','몸이 으슬으슬할 때','hot','#f1d98a'],['#2a5a2a','휴게소 우동','국물이 생각날 때','bowl','#f1e6c8']];
+window.hasAd=true;
+function steps(m){var a=[];if(m.sizes.length)a.push('size');if(m.temps.length)a.push('temp');a.push('sum');return a}
+function od(c){var a=[];if(c.temp)a.push(c.temp);if(c.size)a.push(c.sizeLabel+'('+c.size+')');return a.join(' ')}
+function ad(S){var a=ADS[S.ad%6];return '<div class="ad" style="background:'+a[0]+'"><div class="t bh">'+a[1]+'<small>'+a[2]+'</small></div><div class="i">'+K.pic(a[3],a[4],'#fff')+'</div></div>'}
+function menu(S){var P=K.pages(),n=S.cart.length,h='<div class="mn"><div class="hd"><b class="bh">하늘휴게소 간식코너</b><span>'+(S.togo==='togo'?'포장':'매장')+'</span><div data-gt="nav:home">처음으로</div></div>'+ad(S)+'<div class="tb">'+K.c.cats.map(function(c){return '<div class="'+(c===S.cat?'on':'')+'" data-gt="cat:'+c+'">'+c+'</div>'}).join('')+'</div><div class="g">';
+ K.vis().forEach(function(m){h+='<div class="c'+(m.soldout?' so':'')+'"'+(m.soldout?'':' data-gt="item:'+m.id+'"')+'><div class="i">'+K.pic(m.pic,m.col,'#fff')+'</div><div class="n">'+m.name+'</div><div class="p">'+(m.soldout?'품절':K.won(m.price)+'원')+'</div></div>'});
+ h+='</div><div class="pg"><div class="'+(S.page?'':'off')+'" data-gt="nav:prev">이전</div>'+(S.page+1)+' / '+P+'<div class="'+(S.page<P-1?'':'off')+'" data-gt="nav:next">다음</div></div><div class="tr"><div class="l"><div class="h">선택한 상품 '+K.count()+'개</div>';
+ if(!n)h+='<div class="e">상품을 선택해 주십시오.</div>';
+ S.cart.slice(-3).forEach(function(c,k){var i=Math.max(0,n-3)+k;h+='<div class="rw"><div class="n">'+c.name+' '+od(c)+'</div><div class="k" data-gt="dec:'+i+'">-</div><div class="q">'+c.qty+'</div><div class="k" data-gt="inc:'+i+'">+</div><div class="w">'+K.won(c.price*c.qty)+'원</div><div class="k x" data-gt="remove:'+i+'">삭제</div></div>'});
+ if(n>3)h+='<div class="mr">이전 상품 '+(n-3)+'건은 결제 화면에 표시됩니다.</div>';
+ return h+'</div><div class="r"><div class="t">결제 금액<b>'+K.won(K.total())+'원</b></div>'+(S.warn==='empty'?'<div class="wr">상품을 먼저 선택하십시오</div>':'')+'<div class="pb bh" data-gt="pay:go">결제</div></div></div></div>'}
+K.init({items:I,cats:['호두과자','꼬치·구이','분식','커피·차','병·캔 음료'],perPage:12,promo:'d1',post:['receipt'],sold:2,adds:{},
+ direct:function(m){return !m.temps.length&&!m.sizes.length},stepNeed:function(m,i){var f=steps(m)[i];return f==='sum'?null:f},
+ on:function(r,v,S){if(S.screen==='extra'&&r==='other'){S.rc=v;return true}},
+ colors:function(){return {'--ac':K.pick(['#1c5fb8','#0f7a6a','#2a4a9a','#1a6a9a','#3a5a8a'])}},
+ view:function(S){
+  if(S.screen==='start')return '<div class="st"><div class="tp"><b class="bh">하늘휴게소</b><p>간식코너 무인 주문기</p></div>'+ad(S)+'<h2>이용 방법을 선택해 주십시오</h2><div class="bs"><div data-gt="start:here"><div class="i">'+K.pic('plate','#f0c040','#fff')+'</div>매장<small>식당가에서 식사</small></div><div data-gt="start:togo"><div class="i">'+K.pic('box','#f0c040','#fff')+'</div>포장<small>차에서 드실 때</small></div></div><div class="nt">주문 후 교환권을 가지고 해당 코너로 가 주십시오.</div></div>';
+  if(S.screen==='menu')return menu(S);
+  if(S.screen==='options'){var s=S.sel,m=K.byId[s.id],st=steps(m),f=st[s.step],last=f==='sum',h=menu(S)+'<div class="ov"><div class="dg"><div class="hh bh">'+m.name+'<small>'+(s.step+1)+' / '+st.length+'</small></div><div class="bb">';
+   if(f==='size')h+='<h3>크기를 선택해 주십시오</h3><div class="r">'+m.sizes.map(function(z){return '<div class="'+(s.size===z.key?'on':'')+'" data-gt="opt:size='+z.key+'">'+z.label+' ('+z.key+')<small>'+K.won(m.price+z.add)+'원</small></div>'}).join('')+'</div>';
+   else if(f==='temp')h+='<h3>온도를 선택해 주십시오</h3><div class="r">'+m.temps.map(function(t){return '<div class="'+(s.temp===t?'on':'')+'" data-gt="opt:temp='+t+'">'+t+'<small>'+(t==='HOT'?'뜨거운 음료':'얼음 음료')+'</small></div>'}).join('')+'</div>';
+   else h+='<h3>선택 내용 확인</h3><div class="sm">'+(s.size?'크기<b>'+m.sizes.filter(function(z){return z.key===s.size})[0].label+' ('+s.size+')</b><br>':'')+(s.temp?'온도<b>'+s.temp+'</b><br>':'')+'금액<b>'+K.won(K.unit(s)*s.qty)+'원</b></div><div class="q"><div data-gt="dec:qty">-</div>'+s.qty+'<div data-gt="inc:qty">+</div></div>';
+   if(S.warn)h+='<div class="wr">선택 후 다음을 눌러 주십시오.</div>';
+   return h+'<div class="fx"><div data-gt="'+(s.step?'back:step':'close:options')+'">'+(s.step?'이전':'취소')+'</div>'+(last?'<div class="y" data-gt="add:cart">담기</div>':'<div class="y" data-gt="next:step">다음</div>')+'</div></div></div></div>'}
+  if(S.screen==='extra'){var v=S.rc||'paper';return '<div class="fp"><h1 class="bh">영수증</h1><div class="s">교환권은 영수증과 관계없이 항상 출력됩니다.</div><div class="ex"><div class="'+(v==='paper'?'on':'')+'" data-gt="other:paper">영수증 출력<small>종이로 받기</small></div><div class="'+(v==='none'?'on':'')+'" data-gt="other:none">출력 안 함<small>교환권만 받기</small></div></div><div class="fx"><div data-gt="back:menu">상품 선택으로</div><div class="y" data-gt="next:step">다음 단계</div></div></div>'}
+  if(S.screen==='pay'){var h='<div class="fp"><h1 class="bh">결제</h1><div class="s">주문 내용을 확인하고 결제 수단을 선택해 주십시오.</div>';S.cart.slice(0,7).forEach(function(c){h+='<div class="li"><span>'+c.name+' '+od(c)+' x '+c.qty+'</span>'+K.won(c.price*c.qty)+'원</div>'});if(S.cart.length>7)h+='<div class="li"><span>외 '+(S.cart.length-7)+'건</span></div>';
+   return h+'<div class="tt"><span>총 결제 금액</span><b>'+K.won(K.total())+'원</b></div><div class="pm"><div data-gt="method:card">신용카드<small>IC / 터치</small></div><div data-gt="method:samsungpay">삼성페이<small>터치</small></div><div data-gt="method:kakaopay">카카오페이<small>QR</small></div><div data-gt="method:naverpay">네이버페이<small>QR</small></div><div data-gt="method:hipass">하이패스<br>카드<small>IC</small></div><div data-gt="method:giftcard">휴게소<br>상품권<small>바코드</small></div></div><div class="fx"><div data-gt="back:menu">상품 선택으로</div></div></div>'}
+  return '<div class="dn"><p>교환권 번호</p><h1 class="bh">'+S.no+'</h1><p>결제가 완료되었습니다.<br>교환권을 받아 해당 코너에 내 주십시오.</p><div class="bh" data-gt="nav:home">확인</div></div>'},
+ modal:function(S){var p=K.byId.d1,h;
+  if(S.modal==='promo')h=['생수 추가','<p>'+p.name+' '+K.won(p.price)+'원을<br>함께 구매하시겠습니까?</p><div class="fx"><div data-gt="close:popup">아니요</div><div class="y" data-gt="other:accept">예</div></div>'];
+  else if(S.modal==='timeout')h=['시간 초과 안내','<p>입력이 없어 주문이 곧 초기화됩니다.<br>계속하시겠습니까?</p><div class="fx"><div data-gt="other:quit">주문 취소</div><div class="y" data-gt="close:popup">계속 주문</div></div>'];
+  else h=['안내','<p>분식 코너는 21시에 주문을 마감합니다.<br>간식과 음료는 24시간 판매합니다.</p><div class="fx"><div class="y" data-gt="close:popup">확인</div></div>'];
+  return '<div class="ov"><div class="dg"><div class="hh bh">'+h[0]+'</div><div class="bb">'+h[1]+'</div></div></div>'}
+});
+})();
+</script></body></html>

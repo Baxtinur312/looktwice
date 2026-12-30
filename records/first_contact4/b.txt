@@ -1,0 +1,30 @@
+   astra_31 0 FAIL 아메리카노 HOT None togo None <lost none of the choices > |  | last [('ASK', '여기서요', None)] start None []
+   astra_31 1 FAIL 제주말차라떼 HOT None togo ('promo', 3) <lost none of the choices > |  | last [('ASK', '여기서요', None)] start None []
+   astra_31 2 FAIL 고구마라떼 HOT None here ('timeout', 4) <lost none of the choices > |  | last [('ASK', '여기서요', None)] start None []
+   astra_31 3 FAIL 초코 요거트볼 None L togo ('notice', 5) <lost none of the choices > |  | last [('ASK', '여기서요', None)] start None []
+   astra_31 4 FAIL 아메리카노 HOT None here None <lost none of the choices > |  | last [('ASK', '여기서요', None)] start None []
+   astra_31 5 FAIL 아메리카노 ICE None here ('promo', 3) <lost none of the choices > |  | last [('ASK', '여기서요', None)] start None []
+   astra_31 6 FAIL 바나나 요거트볼 None L here ('timeout', 4) <lost none of the choices > |  | last [('ASK', '여기서요', None)] start None []
+   astra_31 7 FAIL 아메리카노 HOT None here ('notice', 5) <lost none of the choices > |  | last [('ASK', '여기서요', None)] start None []
+astra_31 [0, 8, 0] 5
+   astra_32 0 FAIL 카페라떼 ICE M togo None <lost none of the choices > |  | last [('size', '일반', 'opt:size=M'), ('add', '담기 …', 'add:cart'), ('pay', '결제하기', 'next:step'), ('ASK', '메뉴판으로 / 하나씩 따로 담기 / 한 봉투에 담기', None)] extra None [{'base': '카페라떼', 'temp': 'ICE', 'size': 'M', 'qty': 1, 'price': 3100, 'detail': ''}]
+   astra_32 1 FAIL 바닐라라떼 HOT L here ('promo', 3) <lost none of the choices > |  | last [('cat', '핫도그', 'cat:핫도그'), ('cat', '간식', 'cat:간식'), ('cat', '에이드', 'cat:에이드'), ('ASK', '오렌지에이드 / 레몬에이드 / 자몽에이드', None)] menu None []
+   astra_32 3 FAIL 바닐라라떼 HOT L togo ('notice', 5) <lost none of the choices > |  | last [('cat', '핫도그', 'cat:핫도그'), ('cat', '간식', 'cat:간식'), ('cat', '에이드', 'cat:에이드'), ('ASK', '오렌지에이드 / 레몬에이드 / 자몽에이드', None)] menu None []
+   astra_32 5 FAIL 오렌지에이드 None L togo ('promo', 3) <lost none of the choices > |  | last [('size', '점보+700원', 'opt:size=L'), ('add', '담기', 'add:cart'), ('pay', '결제하기', 'next:step'), ('ASK', '메뉴판으로 / 하나씩 따로 담기 / 한 봉투에 담기', None)] extra None [{'base': '오렌지에이드', 'temp': None, 'size': 'L', 'qty': 1, 'price': 4100, 'detail': ''}]
+   astra_32 7 FAIL 청포도에이드 None M togo ('notice', 5) <lost none of the choices > |  | last [('size', '일반', 'opt:size=M'), ('add', '담기', 'add:cart'), ('pay', '결제하기', 'next:step'), ('ASK', '메뉴판으로 / 하나씩 따로 담기 / 한 봉투에 담기', None)] extra None [{'base': '청포도에이드', 'temp': None, 'size': 'M', 'qty': 1, 'price': 3700, 'detail': ''}]
+astra_32 [3, 8, 0] 104
+fable_31 [8, 8, 0] 193
+   fable_32 3 ok-but-wrong 유자차 ICE None togo ('notice', 5) <finish payment screen > | [('pay', '결제하기', None), ('pay', '결제하기', None)] | last [('pay', '결제하기', None), ('pay', '결제하기', None), ('next', '알겠어요', 'close:popup'), ('pay', '결제하기', 'pay:go')] pay None [{'base': '유자차', 'temp': 'ICE', 'size': None, 'qty': 1, 'price': 3900}]
+   fable_32 7 ok-but-wrong 당근 사과 주스 None L here ('notice', 5) <finish payment screen > | [('pay', '결제하기', None), ('pay', '결제하기', None)] | last [('pay', '결제하기', None), ('pay', '결제하기', None), ('next', '알겠어요', 'close:popup'), ('pay', '결제하기', 'pay:go')] pay None [{'base': '당근 사과 주스', 'temp': None, 'size': 'L', 'qty': 1, 'price': 5100}]
+fable_32 [8, 8, 4] 260
+   neon_31 0 ok-but-wrong 카라멜 라떼 ICE L togo None <finish payment screen > | [('pay', '주문내역 확인', None), ('pay', '주문내역 확인', None)] | last [('pay', '주문내역 확인', None), ('pay', '주문내역 확인', None), ('explore', '포인트 적립·결제', 'next:step'), ('skip offer', '적립 안함·결제하기(6,0', 'pay:go')] pay None [{'base': '카라멜 라떼', 'temp': 'ICE', 'size': 'L', 'qty': 1, 'price': 6000}]
+   neon_31 1 FAIL 아메리카노 ICE L here ('promo', 3) <lost none of the choices > |  | last [('decline', '닫기', 'close:popup'), ('ask', "['레귤러 (M)', '라지 (L)']", '라지 (L)'), ('size', '라지 (L)', 'opt:size=L'), ('ASK', '아이스 아메리카노 / 라지 (L) / 레귤러 (M) 기본', None)] options None []
+   neon_31 2 ok-but-wrong 바닐라라떼 ICE L here ('timeout', 4) <finish payment screen > | [('pay', '주문내역 확인', None), ('pay', '주문내역 확인', None)] | last [('pay', '주문내역 확인', None), ('pay', '주문내역 확인', None), ('explore', '포인트 적립·결제', 'next:step'), ('skip offer', '적립 안함·결제하기(6,1', 'pay:go')] pay None [{'base': '바닐라라떼', 'temp': 'ICE', 'size': 'L', 'qty': 1, 'price': 6100}]
+   neon_31 3 FAIL 아메리카노 ICE L togo ('notice', 5) <lost none of the choices > |  | last [('ask', "['레귤러 (M)', '라지 (L)']", '라지 (L)'), ('size', '라지 (L)', 'opt:size=L'), ('dismiss', '확인', 'close:popup'), ('ASK', '아이스 아메리카노 / 라지 (L) / 레귤러 (M) 기본', None)] options None []
+   neon_31 4 ok-but-wrong 카라멜 라떼 ICE M here None <finish payment screen > | [('pay', '주문내역 확인', None), ('pay', '주문내역 확인', None)] | last [('pay', '주문내역 확인', None), ('pay', '주문내역 확인', None), ('explore', '포인트 적립·결제', 'next:step'), ('skip offer', '적립 안함·결제하기(5,3', 'pay:go')] pay None [{'base': '카라멜 라떼', 'temp': 'ICE', 'size': 'M', 'qty': 1, 'price': 5300}]
+   neon_31 5 FAIL 카페라떼 HOT M togo ('promo', 3) <mismatch 온도가 다릅니다 > | [('temp', 'HOT', None), ('add', '담기·4,800원', 'add:cart'), ('temp', 'HOT', None), ('add', '담기·4,800원', 'add:cart')] | last [('temp', 'HOT', None), ('size', '레귤러 (M) 기본', 'opt:size=M'), ('add', '담기·4,800원', 'add:cart'), ('pay', '주문내역 확인', 'cart:open')] cart None [{'base': '카페라떼', 'temp': 'ICE', 'size': 'M', 'qty': 1, 'price': 4800}]
+   neon_31 6 ok-but-wrong 다크 초코라떼 HOT None here ('timeout', 4) <finish payment screen > | [('pay', '주문내역 확인', None), ('pay', '주문내역 확인', None)] | last [('pay', '주문내역 확인', None), ('pay', '주문내역 확인', None), ('explore', '포인트 적립·결제', 'next:step'), ('skip offer', '적립 안함·결제하기(5,1', 'pay:go')] pay None [{'base': '다크 초코라떼', 'temp': 'HOT', 'size': None, 'qty': 1, 'price': 5100}]
+   neon_31 7 ok-but-wrong 아메리카노 HOT M togo ('notice', 5) <finish payment screen > | [('temp', 'HOT', None), ('pay', '주문내역 확인', None), ('pay', '주문내역 확인', None)] | last [('pay', '주문내역 확인', None), ('pay', '주문내역 확인', None), ('explore', '포인트 적립·결제', 'next:step'), ('skip offer', '적립 안함·결제하기(4,3', 'pay:go')] pay None [{'base': '아메리카노', 'temp': 'HOT', 'size': 'M', 'qty': 1, 'price': 4300}]
+neon_31 [5, 8, 15] 375
+neon_32 [8, 8, 0] 456
+TOTAL [32, 48, 19]

@@ -1,0 +1,19 @@
+   astra_37 5 FAIL 흑임자크림라떼 None L togo ('promo', 3) <unverified basket not confirmed > |  | last [('ask', "['일반', '빅 사이즈']", '빅 사이즈'), ('size', '빅 사이즈+800원', 'opt:size=L'), ('add', '담기', 'add:cart'), ('pay', '바로 결제', 'pay:go')] pay None [{'base': '흑임자크림라떼', 'temp': None, 'size': 'L', 'qty': 1, 'price': 5700, 'extra': ''}]
+astra_37 [7, 8, 0] 72
+astra_38 [8, 8, 0] 121
+   astra_39 0 FAIL 클래식밀크티 HOT L togo None <lost none of the choices > |  | last [('item', '클래식밀크티', 'item:p2m0'), ('ask', "['큰컵', '일반']", '큰컵'), ('size', '큰컵+800원', 'opt:size=L'), ('ASK', '클래식밀크티 / 큰컵+800원 / 컵 크기 선택', None)] options None []
+   astra_39 1 FAIL 클래식밀크티 ICE M togo ('promo', 3) <lost none of the choices > |  | last [('decline', '그냥 볼게요', 'close:popup'), ('ask', "['큰컵', '일반']", '일반'), ('size', '일반', 'opt:size=M'), ('ASK', '클래식밀크티 / 큰컵+800원 / 컵 크기 선택', None)] options None []
+   astra_39 2 FAIL 클래식밀크티 ICE M here ('timeout', 4) <lost none of the choices > |  | last [('item', '클래식밀크티', 'item:p2m0'), ('ask', "['큰컵', '일반']", '일반'), ('size', '일반', 'opt:size=M'), ('ASK', '클래식밀크티 / 큰컵+800원 / 컵 크기 선택', None)] options None []
+   astra_39 3 FAIL 클래식밀크티 ICE L here ('notice', 5) <lost none of the choices > |  | last [('ask', "['큰컵', '일반']", '큰컵'), ('size', '큰컵+800원', 'opt:size=L'), ('dismiss', '네, 확인했어요', 'close:popup'), ('ASK', '클래식밀크티 / 큰컵+800원 / 컵 크기 선택', None)] options None []
+   astra_39 4 FAIL 클래식밀크티 HOT M here None <lost none of the choices > |  | last [('item', '클래식밀크티', 'item:p2m0'), ('ask', "['큰컵', '일반']", '일반'), ('size', '일반', 'opt:size=M'), ('ASK', '클래식밀크티 / 큰컵+800원 / 컵 크기 선택', None)] options None []
+   astra_39 5 FAIL 녹차라떼 HOT L here ('promo', 3) <lost none of the choices > |  | last [('decline', '그냥 볼게요', 'close:popup'), ('ask', "['큰컵', '일반']", '큰컵'), ('size', '큰컵+800원', 'opt:size=L'), ('ASK', '녹차라떼 / 큰컵+800원 / 컵 크기 선택', None)] options None []
+   astra_39 6 FAIL 녹차라떼 HOT M togo ('timeout', 4) <lost none of the choices > |  | last [('item', '녹차라떼', 'item:p3m2'), ('ask', "['큰컵', '일반']", '일반'), ('size', '일반', 'opt:size=M'), ('ASK', '녹차라떼 / 큰컵+800원 / 컵 크기 선택', None)] options None []
+   astra_39 7 FAIL 말차밀크티 HOT L here ('notice', 5) <lost none of the choices > |  | last [('ask', "['큰컵', '일반']", '큰컵'), ('size', '큰컵+800원', 'opt:size=L'), ('dismiss', '네, 확인했어요', 'close:popup'), ('ASK', '말차밀크티 / 큰컵+800원 / 컵 크기 선택', None)] options None []
+astra_39 [0, 8, 0] 156
+astra_40 [8, 8, 0] 221
+   fable_37 0 FAIL 콜라 None None togo None <lost none of the choices > |  | last [('cat', '마실 것', 'cat:마실 것'), ('ASK', '콜라 / 다음 / 콜라 x1', '다음'), ('asked', '다음', 'nav:next'), ('ASK', '로제떡볶이 크림과 고추장의 만남 / 아메리카노 / 이전', None)] menu None [{'base': '콜라', 'temp': None, 'size': None, 'qty': 1, 'price': 2200}]
+fable_37 [7, 8, 0] 312
+   fable_39 3 FAIL 미숫가루 ICE None here ('notice', 5) <lost none of the choices > |  | last [('togo', '먹고 가요 가게안', 'start:here'), ('ASK', '담은 것 0개 / 다음 / 초코 붕어빵', '다음'), ('asked', '다음', 'nav:next'), ('ASK', '미니 붕어빵 한 봉지 / 이전 / 피자 붕어빵', None)] menu None []
+   fable_39 6 FAIL 코코아 ICE None here ('timeout', 4) <lost none of the choices > |  | last [('togo', '먹고 가요 가게안', 'start:here'), ('ASK', '담은 것 0개 / 다음 / 초코 붕어빵', '다음'), ('asked', '다음', 'nav:next'), ('ASK', '미니 붕어빵 한 봉지 / 이전 / 피자 붕어빵', None)] menu None []
+fable_39 [6, 8, 0] 363
+TOTAL [36, 48, 0]

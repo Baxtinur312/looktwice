@@ -1,0 +1,117 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>프레첼스팟</title><style>
+*{box-sizing:border-box}body{margin:0;width:1080px;height:1920px;overflow:hidden;font:34px/1.35 'Do Hyeon',sans-serif;word-break:keep-all}main{display:flex;flex-direction:column;height:100%}h1,h2,p{margin:0}h1{font-size:77px}h2{font-size:51px}small{font-size:27px}
+button{color:inherit;font:inherit;background:white;min-height:79px;min-width:78px;padding:14px;border:none;cursor:pointer}button>*{pointer-events:none}button:active{filter:brightness(.83)}
+.row,.col,.dialog,.line,.qty,.product{display:flex;gap:18px}.row,.line,.qty{align-items:center;justify-content:space-between}.col,.dialog,.product{flex-direction:column}.row>button,.stretch{flex:1;min-width:0}.fill{flex:1;min-height:0}.qty,.product,.center{align-items:center;text-align:center;justify-content:center}
+.main,.selected{background:var(--accent);color:white}.gray,.line button,.qty button{color:#242220;background:#e9e9e9}.border{border:2px solid var(--accent)}.product{gap:7px;position:relative}.product svg{width:100%;height:196px}.out{opacity:.6}.out:after{content:'품절';position:absolute;background:#262524;color:#fff;padding:16px 35px}.line{background:white;color:#252322;gap:11px;padding:17px;font-size:30px;min-height:137px;border-bottom:1px solid #ddd}.cover{position:absolute;inset:0;display:grid;place-items:center;background:#141419a3}.dialog{background:#fff;color:#241e1a;width:914px;gap:35px;padding:48px}.dialog button,.choices button{min-height:108px}.choices .selected{border:2px solid var(--accent);box-shadow:inset 0 0 0 4px #fff9}.tabs button{min-height:110px}
+body{background:#f4f3e9;color:#162545}.intro{padding:64px;background:var(--accent);color:#fff;gap:51px}.intro h1{font-size:124px;line-height:1.01;color:#ffd04c}.intro button{font-size:57px;min-height:194px;color:#1c2e57}.intro .yellow{background:#ffd14c}.intro svg{background:#fff2cb;border-radius:48%}.head{padding:28px 34px}.head h2{font-size:64px;color:var(--accent)}.head button{max-width:193px;font-size:32px}.bill{background:#ffcf4c;padding:24px 40px;min-height:147px;font-size:39px}.bill button{max-width:426px;height:112px;font-size:44px}.catalog{display:flex;gap:12px;padding:17px}.tabs{display:flex;width:212px;flex-direction:column;gap:9px;background:#dce1ed}.tabs button{height:165px;font-size:34px}.grid{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:12px}.product{border-bottom:5px solid #d6ccb4;font-size:36px;line-height:1.22;gap:2px}.product svg{height:194px}.product b{color:#844003}.items{height:408px;padding:13px 26px;background:white;border-top:7px solid var(--accent)}.dialog{border-top:24px solid #ffca38}.dialog button{font-size:40px}.sheet{padding:62px 48px;background:white;gap:44px}.sheet h1{color:var(--accent)}.sheet button{font-size:46px;min-height:145px}.sheet .line button{font-size:30px;min-height:78px}.sheet .rows{border-top:4px solid var(--accent)}.payment{background:var(--accent);color:white;padding:78px 55px;gap:52px}.payment button{height:170px;color:#172959;font-size:46px}.payment h1{color:#ffd04c}
+</style><body><main></main><script>
+const [shop,font,palette,catalog,vol,labels,ads]=["프레첼스팟","Do Hyeon",["#193473","#223d7f","#1c4576","#182f6b"],{"프레첼":"오리지널프레첼/35/-/pretzel/d18c35 시나몬프레첼/39/-/pretzel/ba641d 아몬드프레첼/42/-/pretzel/dea14a 치즈프레첼/45/-/pretzel/f0a523 초코프레첼/44/-/pretzel/773113 갈릭프레첼/43/-/pretzel/bb7626","스틱":"크림치즈스틱/47/-/stick/d58828 갈릭버터스틱/42/-/stick/bc6d1d 시나몬스틱/39/-/stick/ba5e11 치즈스틱/44/-/stick/f1aa19","커피":"핫_아메리카노/26/hs/cup/5d2b0a 아이스_아메리카노/28/is/glass/4e2911 핫_카페라떼/34/hs/cup/b57237 아이스_카페라떼/36/is/glass/dbae6e 핫_바닐라라떼/39/hs/cup/a25a2d 아이스_바닐라라떼/41/is/glass/e7a865","레모네이드":"레몬에이드/39/s/glass/f2ce35 청포도에이드/43/s/glass/bbc83c 자몽에이드/43/s/glass/ed6649 블루레모네이드/42/s/glass/49c3e5"},[["S","스몰",0],["M","미디엄",500],["L","라지",900]],["HOT","ICE","프레첼도 한 개 추가할까요?","같이 주문","건너뛰기","주문 시간이 더 필요하세요?","이어서 주문","종료","갓 구운 프레첼은 뜨거우니 주의하세요.","알겠습니다"]]
+const seed=Number(new URLSearchParams(location.search).get('seed')||1)
+let rseed=seed>>>0
+const rnd=()=>{rseed=(Math.imul(rseed,1664525)+1013904223)>>>0;return rseed/4294967296}
+const ink=palette[Math.abs(seed)%palette.length],items=[],cats=Object.keys(catalog),art={}
+document.body.style.setProperty('--accent',ink)
+cats.forEach((cat,i)=>{
+ const batch=catalog[cat].split(' ').map((row,j)=>{
+ let [name,p,flags,kind,tint]=row.split('/'),id='k'+i+'n'+j;name=name.replaceAll('_',' ');art[id]=[kind,'#'+tint]
+ return {id,name,base:name.replace(/^(핫 |아이스 )/,''),cat,price:(+p+Math.floor(rnd()*3))*100,temps:flags.includes('t')?['HOT','ICE']:[],fixedTemp:flags.includes('i')?'ICE':flags.includes('h')?'HOT':null,sizes:flags.includes('s')?vol.map(([key,label,add])=>({key,label,add})):[],soldout:false}
+ })
+ for(let j=batch.length-1;j>0;j--){let k=Math.floor(rnd()*(j+1));[batch[k],batch[j]]=[batch[j],batch[k]]}
+ items.push(...batch)
+})
+function kioskMenu(){return items}
+let S,cat,step,pg,part,note,frame=0
+function reset(){S={screen:'start',togo:null,sel:null,modal:null,cart:[],done:false,method:null};cat=cats[0];step=pg=part=0;note=''}
+reset()
+const sum=()=>S.cart.reduce((n,m)=>n+m.price*m.qty,0),count=()=>S.cart.reduce((n,m)=>n+m.qty,0)
+function kioskState(){return {...S,total:sum()}}
+function triggerPopup(k){if(!S.done){S.modal=k;render()}}
+window.hasAd=!!ads
+function tickAd(n){if(ads){frame=n%6;render()}}
+const visible=()=>items.filter(x=>x.cat===cat).slice(pg*limit,(pg+1)*limit)
+function mutate(kind,seed){
+ if(S.modal||S.screen!=='menu')return false
+ let a=visible().filter(x=>!x.soldout),i=Math.abs(seed)%a.length,x=a[i]
+ if(!x)return false
+ if(kind==='swap'){if(a.length<2)return false;let j=items.indexOf(x),k=items.indexOf(a[(i+1)%a.length]);[items[j],items[k]]=[items[k],items[j]]}
+ else if(kind==='price')x.price+=x.price%1000===900?-100:100
+ else if(kind==='soldout')x.soldout=true
+ else return false
+ render();return true
+}
+const w=v=>v.toLocaleString('ko-KR')+'원',d=(c,...a)=>'<div class="'+c+'">'+a.join('')+'</div>',h=(...a)=>d('row',...a),v=(...a)=>d('col',...a),b=(g,t,c='')=>'<button data-gt="'+g+'" class="'+c+'">'+t+'</button>'
+const big=t=>'<h1>'+t+'</h1>',title=t=>'<h2>'+t+'</h2>',sm=t=>'<small>'+t+'</small>',bold=t=>'<b>'+t+'</b>',panel=(...a)=>d('cover',d('dialog',...a))
+const tabs=()=>d('tabs',...cats.map(x=>b('cat:'+x,x,x===cat?'selected':'')))
+const grid=()=>d('grid',...visible().map(m=>m.soldout?d('product out',card(m)):b('item:'+m.id,card(m),'product')))
+const pick=()=>items.find(m=>m.id===S.sel.id),unit=()=>pick().price+(pick().sizes.find(x=>x.key===S.sel.size)?.add||0)
+function choices(k,t,dir='row'){
+ let a=k==='size'?pick().sizes:pick().temps.map((key,i)=>({key,label:labels[i]}))
+ return a.length?v(bold(t),d('choices '+dir,...a.map(x=>b('opt:'+k+'='+x.key,x.label+(x.add?sm(' +'+w(x.add)):''),S.sel[k]===x.key?'selected':'border')))):''
+}
+const other=(t,a,def=0)=>v(bold(t),h(...a.map((label,i)=>b('opt:other='+label,label,S.sel.other===label||(!S.sel.other&&i===def)?'selected':'border'))))
+const qty=()=>d('qty',b('dec:q','−'),S.sel.qty,b('inc:q','+')),cancel=t=>b('close:options',t,'gray'),add=t=>b('add:cart',t+'　'+w(unit()*S.sel.qty),'main')
+function rows(n=4,edit=true){
+ return d('rows',...S.cart.slice(part*n,(part+1)*n).map((m,i)=>{let j=part*n+i;return d('line',d('stretch',m.base+'<br>'+sm([m.temp,m.size,m.detail].filter(Boolean).join(' · '))),edit?b('dec:'+j,'−')+m.qty+b('inc:'+j,'+'):m.qty+'개',bold(w(m.price*m.qty)),edit?b('remove:'+j,'삭제'):'')}),S.cart.length>n?h(part?b('other:prior','이전','gray'):'',part+1+' / '+Math.ceil(S.cart.length/n),S.cart.length>(part+1)*n?b('other:more','다음','gray'):''):'')
+}
+const deal=()=>items.filter(x=>!x.soldout&&!x.temps.length&&!x.fixedTemp&&!x.sizes.length).sort((x,y)=>x.price-y.price)[0]
+function popup(){
+ let [,,text,yes,no,timer,stay,leave,msg,ok]=labels,m=deal()
+ if(S.modal==='promo'&&m)return panel(title(text),d('row center',pic(m,296),m.name+' '+w(m.price)),h(b('close:popup',no,'gray'),b('other:accept',yes,'main')))
+ if(S.modal==='timeout')return panel(title(timer),h(b('other:exit',leave,'gray'),b('close:popup',stay,'main')))
+ return panel(title(msg),b('close:popup',ok,'main'))
+}
+function go(screen){S.screen=screen;part=step=0}
+function put(m,temp=null,size=null,qty=1,price=m.price,detail=''){S.cart.push({base:m.base,temp,size,qty,price,detail});part=0}
+function tap(g){
+ let [r,z]=g.split(':'),[key,val]=z.split('=')
+ if(g==='nav:home'||g==='other:exit')reset()
+ else if(g==='close:popup')S.modal=null
+ else if(g==='other:accept'){put(deal());S.modal=null}
+ else if(r==='start'){if(z==='any')step++;else{S.togo=z;go('menu')}}
+ else if(r==='cat'){cat=z;pg=0}
+ else if(r==='nav')pg+=z==='next'?1:-1
+ else if(r==='item'){let m=items.find(x=>x.id===z);S.sel={id:z,temp:m.fixedTemp||m.temps[initial]||null,size:m.sizes[0]?.key||null,qty:1,other:''};go('options')}
+ else if(r==='opt')S.sel[key]=val
+ else if(g==='close:options'){S.sel=null;go('menu')}
+ else if(r==='add'){put(pick(),S.sel.temp,S.sel.size,S.sel.qty,unit(),S.sel.other);S.sel=null;go(after)}
+ else if(r==='inc'||r==='dec'){let m=z==='q'?S.sel:S.cart[+z];m.qty=Math.min(99,Math.max(1,m.qty+(r==='inc'?1:-1)))}
+ else if(r==='remove'){S.cart.splice(+z,1);part=0;if(!count())go('menu')}
+ else if(g==='other:prior')part--
+ else if(g==='other:more')part++
+ else if(r==='cart')go('cart')
+ else if(r==='pay')go('pay')
+ else if(r==='back')go(z)
+ else if(r==='method'){S.method=z;S.done=true;go('done')}
+ else action(g)
+ render()
+}
+document.addEventListener('click',e=>{let b=e.target.closest('[data-gt]');if(b&&(!S.modal||b.closest('main>.cover:last-child')))tap(b.dataset.gt)})
+function render(){document.querySelector('main').innerHTML=views[S.screen]()+(S.modal?popup():'')}
+function pic(m,width=215){
+ const [shape,c]=art[m.id],o=(x,y,a,b,f)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+a+'" ry="'+b+'" fill="'+f+'"/>',r=(x,y,a,b,k,f)=>'<rect x="'+x+'" y="'+y+'" width="'+a+'" height="'+b+'" rx="'+k+'" fill="'+f+'"/>',p=(a,f)=>'<path d="'+a+'" fill="'+f+'"/>',rep=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+ let a=o(125,180,98,14,'#2a1b0f22')
+ if(shape==='cup')a+=o(194,97,45,44,'#d5c1a8')+o(194,97,30,28,'#fff')+p('M26 55H199Q195 173 133 173H97Q26 173 26 55','#e7dece')+o(112,54,86,32,'#fff8e4')+o(112,54,75,25,c)+rep(4,i=>o(112,47+i*6,33-i*6,3,'#ffecca'))
+ else if(shape==='glass')a+=r(144,2,11,72,4,'#41332b')+p('M53 37H197L181 172Q125 189 69 172Z','#bacdd0')+p('M60 44H190L175 166Q125 181 75 166Z',c)+o(125,44,65,16,c)+rep(5,i=>r(68+i*23,36+i%2*13,24,23,6,'#ffffff6c'))+r(82,91,86,48,5,'#fff6e4')+o(125,114,17,17,ink)
+ else if(shape==='pho')a+=o(125,106,121,88,'#cdc1ac')+o(125,96,121,86,'#fffaf1')+o(125,96,108,74,c)+rep(15,i=>'<path d="M54 '+(54+i*6)+'q19 -17 40 0t40 0t49 0" stroke="#fff2c8" stroke-width="4" fill="none"/>')+rep(6,i=>o(76+i*21,71+i%2*15,24,16,'#a46542'))+rep(19,i=>o(66+i*37%118,99+i*13%38,7,5,'#568739'))+o(182,56,24,21,'#9ec63c')+o(182,56,19,16,'#e0e879')
+ else if(shape==='pudding')a+=o(125,154,117,37,'#e4dbce')+o(125,148,112,35,'#fff9ed')+o(125,144,94,28,'#bb6023')+p('M68 51H182L205 141Q125 178 45 141Z',c)+o(125,51,58,24,'#994819')+o(122,46,50,17,'#bd6021')+o(130,32,28,15,'#fff8ea')+o(136,20,12,12,'#bc2921')
+ else if(shape==='pretzel'){
+ const shape='M55 129C144 128 133 26 190 43C247 59 216 169 125 169S4 59 60 43C117 26 101 128 195 129'
+ a+='<path d="'+shape+'" fill="none" stroke="#804114" stroke-width="40" stroke-linecap="round"/><path d="'+shape+'" transform="translate(0 -7)" fill="none" stroke="'+c+'" stroke-width="34" stroke-linecap="round"/>'+rep(19,i=>o(59+i*7,142+16*Math.sin(i*.17),3,2,'#fff2c9'))+rep(8,i=>o(64+i*17,47+i%2*65,3,3,'#fff6de'))
+ }
+ else if(shape==='rice')a+=r(26,116,198,49,22,'#f0dcbc')+r(17,95,215,33,14,c)+rep(12,i=>o(25+i*18,90+i%2*7,13,12,'#71922c'))+p('M27 85Q30 17 125 16Q224 17 224 85Z','#fff1d2')+rep(66,i=>o(125+Math.sin(i*2.4)*Math.sqrt(i)*10,69-Math.abs(Math.cos(i*2.4))*Math.sqrt(i)*5,5,3,i%5?'#d6ae78':'#334628'))+r(101,18,48,145,10,'#29372c')
+ else if(shape==='cake')a+=o(125,143,111,36,'#ddd2be')+p('M38 64L156 26L212 79V153L38 131Z',c)+p('M38 64L156 26L212 79Z','#fff1ce')+p('M38 93L212 112V125L38 105Z','#fff2da')+o(136,45,22,15,'#fff')+o(140,32,13,15,'#cd281c')
+ else a+=rep(3,i=>r(13+i*74,35+i%2*24,77,112,27,c)+rep(19,j=>o(26+i*74+j*21%54,55+i%2*24+j*13%77,5,4,'#ffde93')))
+ return '<svg width="'+width+'" height="'+width*.8+'" viewBox="0 0 250 200">'+a+'</svg>'
+}
+const limit=6,initial=1,after='menu'
+function card(m){return pic(m)+m.name+bold(w(m.price))}
+function action(g){if(S.screen==='menu')go('extra');else{note=g==='other:paper'?'종이 영수증':'영수증 생략';go('pay')}}
+const views={
+start:()=>d('intro fill center col',big('PRETZEL<br>SPOT'),pic(items[0],664),title('프레첼스팟 주문하기'),h(b('start:here','매장 이용'),b('start:togo','테이크아웃','yellow'))),
+menu:()=>d('head row',title(shop),S.togo==='here'?'매장':'테이크아웃',b('nav:home','다시 시작','border'))+d('bill row','총 '+count()+'개　'+w(sum()),count()?b('next:step','주문하기','main'):sm('메뉴를 골라 주세요'))+d('catalog fill',tabs(),grid())+d('items',count()?rows(2):'장바구니가 비어 있습니다.'),
+options:()=>{let m=pick();return views.menu()+panel(title(m.name),d('row center',pic(m,348)),choices('size','음료 크기를 골라 주세요')+(m.cat==='프레첼'?other('프레첼을 잘라 드릴까요?',['그대로','한입 크기']):''),h('수량 선택',qty()),h(cancel('선택 취소'),add('담기')))},
+extra:()=>d('sheet fill col',big('주문 내용 확인'),d('fill',rows(4,false)),h('결제 금액',title(w(sum()))),title('영수증을 출력할까요?'),h(b('other:paper','출력할게요','border'),b('next:step','출력 안 함','main')),b('back:menu','메뉴 변경','gray')),
+pay:()=>d('payment fill col',title('결제할 금액'),big(w(sum())),sm(note),h(b('method:card','신용카드'),b('method:mobile','간편결제')),b('method:coupon','기프티콘'),b('back:extra','이전 단계','gray')),
+done:()=>d('intro fill center col',title('픽업 번호'),big('P'+(seed+59)),b('nav:home','주문 끝내기','yellow'))
+}
+render()</script></body></html>

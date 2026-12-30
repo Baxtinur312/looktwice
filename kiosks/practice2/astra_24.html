@@ -1,0 +1,118 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>시네큐브 매점</title><style>
+*{box-sizing:border-box}body{margin:0;width:1080px;height:1920px;overflow:hidden;word-break:keep-all;font:34px/1.34 'Noto Sans CJK KR',sans-serif}main{display:flex;flex-direction:column;height:100%}button{font:inherit;padding:15px;min-width:74px;min-height:76px;cursor:pointer;color:inherit;background:white;border:none}button>*{pointer-events:none}button:active{filter:brightness(.84)}h1,h2,h3,p{margin:0}h1{font-size:76px}h2{font-size:52px}small{font-size:27px}
+.h,.v,.entry,.dialog,.count,.receipt,.group{display:flex;gap:18px}.h,.count,.receipt{align-items:center;justify-content:space-between}.v,.dialog,.entry{flex-direction:column}.h>button,.stretch{flex:1;min-width:0}.fill{flex:1;min-height:0}.center{align-items:center;justify-content:center;text-align:center}.count{justify-content:center;gap:30px}.solid,.chosen{background:var(--brand);color:white}.neutral,.count button,.receipt button{background:#e7e7e7;color:#262626}.border{border:2px solid var(--brand)}.veil{position:absolute;inset:0;background:#090e15ad;display:grid;place-items:center}.dialog{width:906px;background:white;color:#222;padding:46px;gap:38px}.dialog button{min-height:106px}.receipt{color:#1a1e24;background:#fff;min-height:134px;border-bottom:1px solid #bbb;font-size:30px;padding:14px 16px}.receipt button,.count button{min-height:77px}.entry{position:relative;align-items:center;justify-content:center;gap:6px}.entry svg{height:196px;width:100%}.out{opacity:.55}.out:after{position:absolute;content:'품절';color:white;background:#292929;padding:15px 32px}
+body{background:#15141f;color:#f9faff}.lobby{background:radial-gradient(ellipse at top,var(--brand),#181520 77%);padding:68px;gap:65px}.lobby button{background:#fff;color:#342344;border-radius:20px;min-height:154px;font-size:44px;font-weight:bold}.lobby .solid{background:var(--brand);color:#fff}.film{color:#eee;letter-spacing:11px;border-top:14px dashed #efe7d1;border-bottom:14px dashed #efe7d1;padding:28px 14px;font-size:39px}.lobby h1{font-size:88px}.status{display:flex;align-items:center;justify-content:space-between;padding:26px 36px}.status button{background:#383744;color:white;font-size:30px}.status strong{font-size:47px}.categories{display:flex;gap:10px;padding:13px 24px}.categories button{flex:1;background:#282732;color:#fff;min-height:114px;border-radius:12px}.categories .chosen{background:var(--brand);box-shadow:inset 0 -7px #e7bd72}.catalog{padding:30px 24px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:15px;height:920px}.entry{background:#302e3a;color:#fff;font-size:31px;border-radius:18px}.entry b{color:#ffcc78}.entry svg{height:254px}.ticket{background:#fffcf6;color:#211e2b;margin:0 25px 30px;border-radius:16px;padding:26px}.ticket .receipt{background:none}.ticket strong{font-size:37px}.ticket .rows{margin-top:14px}.checkout{display:flex;align-items:center;justify-content:space-between;padding:0 30px 38px}.checkout button{min-width:510px;min-height:151px;font-size:42px}.dialog{border-radius:22px}.dialog .chosen{box-shadow:inset 0 0 0 5px #3b2158}.dialog button{border-radius:14px}.pay{gap:28px;padding:50px}.pay button{min-height:126px;color:#222}.pay .solid{color:white}.pay .ticket{margin:0}.pay .ticket button{min-height:82px}.pay h1{color:#ffcc78}.meter{height:14px;background:linear-gradient(to right,#fac565 50%,#403f4a 50%)}
+</style><body><main></main><script>
+const brand="시네큐브 매점",flags=["HOT","ICE","영화 보면서 간식도 즐겨요","추가할게요","괜찮습니다","주문 진행 중이신가요?","이어서 주문","종료하고 초기화","완료 화면에 표시되는 번호로 메뉴를 수령하세요.","닫기"],raw={"팝콘":"고소한팝콘/45/s/corn/ffdf8a 달콤한팝콘/50/s/corn/c97d2b 더블치즈팝콘/54/s/corn/ffb81f 어니언팝콘/53/s/corn/e6c985 반반팝콘/56/s/corn/dc9746 초코팝콘/58/s/corn/7d391b","스낵":"칠리나쵸/43/-/nacho/d54319 치즈나쵸/43/-/nacho/f7ae11 플레인핫도그/44/-/dog/da3a16 치즈핫도그/48/-/dog/f9c02c","커피":"아메리카노/32/t/iced/422514 디카페인_아메리카노/37/t/mug/472515 카페라떼/40/t/iced/b57539 바닐라라떼/45/t/mug/b4692c 헤이즐넛라떼/46/t/iced/b47e46 연유라떼/48/t/iced/daac68","음료":"콜라/28/s/iced/352016 제로콜라/28/s/iced/281611 사이다/28/s/iced/cbdfd6 오렌지에이드/40/s/iced/f49d13 청포도에이드/40/s/iced/acbd4d 자몽에이드/40/s/iced/ea6043"},colors=["#973268","#713da0","#6442b1","#88397b"],sizes=[["M","M 사이즈",0],["L","L 사이즈",1000]]
+const seed=Number(new URLSearchParams(location.search).get('seed')||1)
+let num=seed>>>0
+function rng(){num=(Math.imul(num,1103515245)+12345)>>>0;return num/4294967296}
+const tint=colors[Math.abs(seed)%colors.length];document.body.style.setProperty('--brand',tint)
+const menu=[],cats=Object.keys(raw),pics={}
+cats.forEach((cat,a)=>{
+ let rows=raw[cat].split(' ').map((r,j)=>{
+ let [name,p,f,kind,c]=r.split('/'),id='p'+a+j
+ pics[id]=[kind,'#'+c];name=name.replaceAll('_',' ')
+ return {id,name,base:name.replace(/^(핫 |아이스 )/,''),cat,price:(+p+Math.floor(rng()*3))*100,fixedTemp:f.includes('h')?'HOT':f.includes('i')?'ICE':null,temps:f.includes('t')?['HOT','ICE']:[],sizes:f.includes('s')?sizes.map(([key,label,add])=>({key,label,add})):[],soldout:false}
+ })
+ for(let j=rows.length-1;j>0;j--){let b=Math.floor(rng()*(j+1));[rows[j],rows[b]]=[rows[b],rows[j]]}
+ menu.push(...rows)
+})
+const kioskMenu=()=>menu,won=a=>a.toLocaleString('ko-KR')+'원'
+let S,cat,stage,pg,opts,frame=0,part,setting
+function reset(){S={screen:'start',modal:null,togo:null,sel:null,cart:[],method:null,done:false};cat=cats[0];pg=stage=part=0;setting=''}
+reset()
+const amount=()=>S.cart.reduce((r,x)=>r+x.price*x.qty,0),qty=()=>S.cart.reduce((r,x)=>r+x.qty,0)
+function kioskState(){return {...S,total:amount()}}
+function triggerPopup(k){if(!S.done){S.modal=k;render()}}
+function tickAd(n){if(window.hasAd){frame=n%6;render()}}
+const list=()=>menu.filter(x=>x.cat===cat).slice(pg*limit,(pg+1)*limit)
+function mutate(k,s){
+ if(S.screen!=='menu'||S.modal)return false
+ let a=list().filter(x=>!x.soldout),i=Math.abs(s)%a.length,x=a[i]
+ if(!x)return false
+ if(k==='swap'){if(a.length<2)return false;let u=menu.indexOf(x),v=menu.indexOf(a[(i+1)%a.length]);[menu[u],menu[v]]=[menu[v],menu[u]]}
+ else if(k==='price')x.price+=x.price%1000===900?-100:100
+ else if(k==='soldout')x.soldout=true;else return false
+ render();return true
+}
+const box=(c,...t)=>'<div class="'+c+'">'+t.join('')+'</div>',b=(gt,t,c='')=>'<button class="'+c+'" data-gt="'+gt+'">'+t+'</button>',h=(...t)=>box('h',...t),v=(...t)=>box('v',...t),big=t=>'<h1>'+t+'</h1>',med=t=>'<h2>'+t+'</h2>',sm=t=>'<small>'+t+'</small>',strong=t=>'<b>'+t+'</b>'
+const popup=(...t)=>box('veil',box('dialog',...t)),tabs=()=>box('categories',...cats.map(x=>b('cat:'+x,x,x===cat?'chosen':'')))
+const grid=()=>box('catalog',...list().map(x=>{let t=tile(x);return x.soldout?box('entry out',t):b('item:'+x.id,t,'entry')}))
+const selected=()=>menu.find(x=>x.id===S.sel.id)
+const unit=()=>selected().price+(selected().sizes.find(x=>x.key===S.sel.size)?.add||0)
+const choice=(key,label,cls='h')=>{
+ let arr=key==='size'?selected().sizes:selected().temps.map((key,i)=>({key,label:flags[i]}))
+ return arr.length?v(strong(label),box(cls,...arr.map(x=>b('opt:'+key+'='+x.key,x.label+(x.add?sm(' +'+won(x.add)):''),S.sel[key]===x.key?'chosen':'border')))):''
+}
+const counter=()=>box('count',b('dec:q','−'),S.sel.qty,b('inc:q','+'))
+const add=t=>b('add:cart',t+'　'+won(S.sel.qty*unit()),'solid')
+const close=t=>b('close:options',t,'neutral')
+function receipt(n=4,edit=true){
+ const a=S.cart.slice(part*n,(part+1)*n)
+ return box('rows',...a.map((x,i)=>{let k=part*n+i;return box('receipt',box('stretch',x.base+'<br>'+sm([x.temp,x.size,x.note].filter(Boolean).join(' · '))),edit?b('dec:'+k,'−')+x.qty+b('inc:'+k,'+'):x.qty+'개',strong(won(x.price*x.qty)),edit?b('remove:'+k,'삭제'):'')}),S.cart.length>n?h(part?b('other:prev','앞 목록','neutral'):'',part+1+' / '+Math.ceil(S.cart.length/n),S.cart.length>(part+1)*n?b('other:next','다음 목록','neutral'):''):'')
+}
+const offer=()=>menu.filter(x=>!x.soldout&&!x.sizes.length&&!x.temps.length&&!x.fixedTemp).sort((x,y)=>x.price-y.price)[0]
+function notice(){
+ let [,,promo,yes,no,wait,stay,end,msg,ok]=flags,x=offer()
+ if(S.modal==='promo'&&x)return popup(med(promo),box('h center',img(x,280),x.name+' '+won(x.price)),h(b('close:popup',no,'neutral'),b('other:accept',yes,'solid')))
+ if(S.modal==='timeout')return popup(med(wait),h(b('other:stop',end,'neutral'),b('close:popup',stay,'solid')))
+ return popup(med(msg),b('close:popup',ok,'solid'))
+}
+function insert(x,temp=null,size=null,qty=1,price=x.price,note=''){S.cart.push({base:x.base,temp,size,qty,price,note});part=0}
+function go(screen){S.screen=screen;part=0;stage=0}
+function clickControl(g){
+ let [r,z]=g.split(':'),[k,value]=z.split('=')
+ if(g==='nav:home'||g==='other:stop')reset()
+ else if(g==='close:popup')S.modal=null
+ else if(g==='other:accept'){insert(offer());S.modal=null}
+ else if(r==='start'){if(z==='any')stage++;else{S.togo=z;go('menu')}}
+ else if(r==='cat'){cat=z;pg=0}
+ else if(r==='nav')pg+=z==='next'?1:-1
+ else if(r==='item'){let m=menu.find(x=>x.id===z);S.sel={id:z,temp:m.fixedTemp||m.temps[initial]||null,size:m.sizes[0]?.key||null,qty:1,other:''};go('options')}
+ else if(r==='opt')S.sel[k]=value
+ else if(g==='close:options'){S.sel=null;go('menu')}
+ else if(r==='add'){insert(selected(),S.sel.temp,S.sel.size,S.sel.qty,unit(),S.sel.other);S.sel=null;go(after)}
+ else if(r==='inc'||r==='dec'){let q=z==='q'?S.sel:S.cart[+z];q.qty=Math.min(99,Math.max(1,q.qty+(r==='inc'?1:-1)))}
+ else if(r==='remove'){S.cart.splice(+z,1);part=0;if(!qty())go('menu')}
+ else if(g==='other:prev')part--
+ else if(g==='other:next')part++
+ else if(r==='cart')go('cart')
+ else if(r==='pay')go('pay')
+ else if(r==='back')go(z)
+ else if(r==='method'){S.method=z;S.done=true;go('done')}
+ else action(g)
+ render()
+}
+function render(){document.querySelector('main').innerHTML=views[S.screen]()+(S.modal?notice():'')}
+document.addEventListener('click',e=>{let el=e.target.closest('[data-gt]');if(el&&(!S.modal||el.closest('main>.veil:last-child')))clickControl(el.dataset.gt)})
+const oval=(x,y,a,d,c)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+a+'" ry="'+d+'" fill="'+c+'"/>'
+const rect=(x,y,w,h,r,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>'
+const path=(d,c)=>'<path d="'+d+'" fill="'+c+'"/>'
+const repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+function img(m,w=245){
+ let [type,c]=pics[m.id],s=oval(120,178,98,13,'#261b1620')
+ if(type==='iced')s+=rect(140,0,9,78,4,tint)+path('M48 38H192L174 168Q120 185 66 168Z','#d9dedc')+path('M55 45H185L168 163Q120 179 72 163Z',c)+oval(120,45,65,15,c)+repeat(5,i=>rect(65+i*22,33+i%2*15,25,23,6,'#ffffff79'))+rect(75,87,90,52,8,'#fffff0')+oval(120,113,19,19,tint)
+ else if(type==='mug')s+=oval(188,95,40,43,'#cabfac')+oval(188,95,26,27,'#fff')+path('M27 54H190Q190 173 127 173H91Q27 173 27 54Z','#e5dac5')+oval(109,54,82,32,'#faf3e7')+oval(109,56,73,25,c)+repeat(4,i=>oval(109,50+i*5,34-i*7,3,'#ffedc9'))
+ else s+=food(type,c,m)
+ return '<svg width="'+w+'" height="'+w*.83+'" viewBox="0 0 240 200">'+s+'</svg>'
+}
+window.hasAd=false
+const limit=6,initial=1,after='menu'
+function food(type,c){
+ if(type==='dog')return rect(7,48,226,105,46,'#e9ab53')+rect(13,77,214,46,23,'#a6371b')+repeat(14,i=>rect(39+i*12,83+i%2*7,15,24,8,c))+rect(22,118,197,38,19,'#e18b37')
+ if(type==='nacho')return rect(4,38,232,127,28,'#e9daba')+repeat(12,i=>'<g transform="translate('+(13+i*43%93)+' '+(42+i*37%70)+') rotate('+(i*17%40)+')"><path d="M0 41L32 0L66 43Z" fill="#ffcb51" stroke="#d79426" stroke-width="3"/></g>')+oval(189,101,43,52,'#fefefe')+oval(189,101,36,43,c)
+ return repeat(46,i=>oval(37+i*41%168,68-Math.sin((i*41%168)/168*Math.PI)*31+i%4*9,14,14,i%3?c:'#fff2ca'))+path('M21 75H219L193 181H47Z',tint)+repeat(4,i=>path('M'+(36+i*47)+' 75h22l'+(14-i*12)+' 106h-16Z','#f3dcd5'))+oval(120,123,58,33,'#fff6df')+'<text x="120" y="133" text-anchor="middle" font-size="28" font-weight="bold" fill="#712445">POP</text>'
+}
+function tile(x){return img(x)+'<span>'+x.name+'</span>'+strong(won(x.price))}
+function action(g){if(S.screen==='options')stage++;else if(S.screen==='menu')go('extra');else{setting=g==='other:paper'?'영수증 출력':'영수증 미출력';go('pay')}}
+const film=box('film','CINEMA SNACK BAR')
+const views={
+start:()=>box('lobby v fill center',film,big('스낵 주문'),img(menu[0],655),stage?med('이용 장소를 알려 주세요'):'',stage?h(b('start:here','극장 안에서'),b('start:togo','극장 밖으로')):b('start:any','매점 주문 시작하기','solid')),
+menu:()=>box('status',strong('시네큐브  |  매점'),sm(S.togo==='here'?'극장 이용':'포장 주문'),b('nav:home','처음으로'))+tabs()+grid()+box('ticket fill',h(strong('장바구니'),qty()+'개'),qty()?receipt(2):sm('선택된 상품이 없습니다.'))+box('checkout',v(sm('결제 예정'),med(won(amount()))),qty()?b('next:step','구매 진행  〉','solid'):'상품을 선택하세요'),
+options:()=>{let m=selected();return views.menu()+popup(h(med(m.name),close('취소')),box('h center',img(m,310)),!stage&&(m.temps.length||m.sizes.length)?choice('temp','온도를 골라 주세요')+choice('size','사이즈를 골라 주세요','v')+b('next:step','수량 선택으로','solid'):h([S.sel.size,S.sel.temp].filter(Boolean).join(' '),counter())+add('장바구니 담기'))},
+extra:()=>box('pay v fill',med('영수증 발급 여부'),box('meter'),box('ticket fill',receipt(4)),h('합계',med(won(amount()))),b('other:paper','종이 영수증 받기'),b('next:step','영수증 생략','solid'),b('back:menu','상품 목록으로','neutral')),
+pay:()=>box('pay v fill',med('결제수단 선택'),box('meter solid'),sm(setting),big(won(amount())),box('ticket',receipt(3,false)),b('method:card','신용카드 / 체크카드','solid'),h(b('method:kakao','카카오페이'),b('method:gift','관람관 상품권')),b('back:extra','이전 단계','neutral')),
+done:()=>box('lobby v center fill',film,med('스낵 수령 번호'),big('C'+(seed+105)),sm(setting),b('nav:home','메인 화면'))
+}
+render()</script></body></html>

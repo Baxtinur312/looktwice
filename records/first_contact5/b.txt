@@ -1,0 +1,31 @@
+   astra_35 0 FAIL 딸기쉐이크 None M togo None <ask size > |  | last [('togo', '테이크아웃', 'start:togo'), ('cat', '쉐이크', 'cat:쉐이크'), ('item', '딸기쉐이크', 'item:s2p0'), ('ask', "['M', 'L']", None)] options None []
+   astra_35 1 FAIL 딸기버블티 ICE L togo ('promo', 3) <ask size > |  | last [('page', '다음', 'nav:next'), ('decline', '지금은 괜찮아요', 'close:popup'), ('item', '아이스 딸기버블티', 'item:s0p6'), ('ask', "['M', 'L']", None)] options None []
+   astra_35 2 FAIL 초코쉐이크 None M here ('timeout', 4) <ask size > |  | last [('togo', '매장 이용', 'start:here'), ('cat', '쉐이크', 'cat:쉐이크'), ('item', '초코쉐이크', 'item:s2p1'), ('ask', "['M', 'L']", None)] options None []
+   astra_35 3 FAIL 초코버블티 ICE L here ('notice', 5) <ask size > |  | last [('togo', '매장 이용', 'start:here'), ('item', '초코버블티', 'item:s0p2'), ('temp', 'ICE', 'opt:temp=ICE'), ('ask', "['M', 'L']", None)] options None []
+   astra_35 4 FAIL 딸기쉐이크 None M here None <ask size > |  | last [('togo', '매장 이용', 'start:here'), ('cat', '쉐이크', 'cat:쉐이크'), ('item', '딸기쉐이크', 'item:s2p0'), ('ask', "['M', 'L']", None)] options None []
+   astra_35 5 FAIL 레몬그린티 ICE M togo ('promo', 3) <ask size > |  | last [('cat', '과일티', 'cat:과일티'), ('item', '레몬그린티', 'item:s1p1'), ('temp', 'ICE', 'opt:temp=ICE'), ('ask', "['M', 'L']", None)] options None []
+   astra_35 6 FAIL 타로버블티 ICE M here ('timeout', 4) <lost none of the choices > | [('temp', 'ICE', None), ('explore', '주문 시간이 얼마 안 남았', None)] | last [('item', '타로버블티', 'item:s0p0'), ('temp', 'ICE', None), ('explore', '주문 시간이 얼마 안 남았', None), ('ASK', 'ICE / 시간 늘리기 / HOT', None)] options timeout []
+   astra_35 7 FAIL 제주말차버블티 ICE M here ('notice', 5) <ask size > |  | last [('togo', '매장 이용', 'start:here'), ('item', '제주말차버블티', 'item:s0p3'), ('temp', 'ICE', 'opt:temp=ICE'), ('ask', "['M', 'L']", None)] options None []
+astra_35 [0, 8, 2] 34
+   astra_36 0 FAIL 연유라떼 HOT L togo None <press pay 결제 진행> |  | last [('next', '주문 확인으로', 'back:cart'), ('pay', '결제 진행', 'next:step'), ('next', '주문 확인으로', 'back:cart'), ('pay', '결제 진행', 'next:step')] extra None [{'base': '연유라떼', 'temp': 'HOT', 'size': 'L', 'qty': 1, 'price': 4300, 'other': ''}]
+   astra_36 1 FAIL 아메리카노 ICE M togo ('promo', 3) <press next 주문 확인으로> |  | last [('pay', '결제 진행', 'next:step'), ('next', '주문 확인으로', 'back:cart'), ('pay', '결제 진행', 'next:step'), ('next', '주문 확인으로', 'back:cart')] cart None [{'base': '아메리카노', 'temp': 'ICE', 'size': 'M', 'qty': 1, 'price': 2200, 'other': ''}]
+astra_36 [6, 8, 0] 115
+   fable_35 1 FAIL 치킨 타코 None S togo ('promo', 3) <lost none of the choices > |  | last [('step', '다음', 'next:step'), ('step', '다음', 'next:step'), ('step', '다음', 'next:step'), ('ASK', '2개 / 3개', None)] options None []
+   fable_35 2 FAIL 베지 타코 None S here ('timeout', 4) <lost none of the choices > |  | last [('step', '다음', 'next:step'), ('step', '다음', 'next:step'), ('step', '다음', 'next:step'), ('ASK', '2개 / 3개', None)] options None []
+   fable_35 3 FAIL 카르니타스 타코 None S togo ('notice', 5) <lost none of the choices > |  | last [('step', '다음', 'next:step'), ('step', '다음', 'next:step'), ('step', '다음', 'next:step'), ('ASK', '2개 / 3개', None)] options None []
+   fable_35 4 FAIL 카르니타스 타코 None S here None <lost none of the choices > |  | last [('step', '다음', 'next:step'), ('step', '다음', 'next:step'), ('step', '다음', 'next:step'), ('ASK', '2개 / 3개', None)] options None []
+   fable_35 6 FAIL 카르니타스 타코 None S here ('timeout', 4) <lost none of the choices > |  | last [('step', '다음', 'next:step'), ('step', '다음', 'next:step'), ('step', '다음', 'next:step'), ('ASK', '2개 / 3개', None)] options None []
+   fable_35 7 FAIL 피쉬 타코 None S here ('notice', 5) <lost none of the choices > |  | last [('step', '다음', 'next:step'), ('step', '다음', 'next:step'), ('step', '다음', 'next:step'), ('ASK', '2개 / 3개', None)] options None []
+fable_35 [2, 8, 0] 174
+   fable_36 0 FAIL 치즈 돈까스 None M togo None <ask size > |  | last [('togo', '포장', 'start:togo'), ('ask', "['치즈 돈까스 모짜렐라가 가득', '매운 돈까스 청양고추 소스']", None)] menu None []
+   fable_36 1 FAIL 안심 돈까스 None L here ('promo', 3) <lost none of the choices > | [('add', '주문 내역에 추가', 'add:cart'), ('add', '주문 내역에 추가', 'add:cart'), ('add', '주문 내역에 추가', 'add:cart')] | last [('add', '주문 내역에 추가', 'add:cart'), ('add', '주문 내역에 추가', 'add:cart'), ('add', '주문 내역에 추가', 'add:cart'), ('ASK', '곱빼기(L) / 밥많이 / 소스 따로', None)] options None []
+   fable_36 2 FAIL 고구마 치즈 돈까스 None M here ('timeout', 4) <lost none of the choices > | [('add', '주문 내역에 추가', 'add:cart'), ('explore', '주문 내역에 추가', 'add:cart')] | last [('asked', '고구마 치즈 돈까스 고구마', 'item:k6'), ('add', '주문 내역에 추가', 'add:cart'), ('explore', '주문 내역에 추가', 'add:cart'), ('ASK', '곱빼기 (L) / 밥많이 / 소스 따로', None)] options None []
+   fable_36 3 ok-but-wrong 유자차 ICE None here ('notice', 5) <finish payment screen > | [('add', '0개 담음 0원', None), ('add', '0개 담음 0원', None)] | last [('dismiss', '확인', 'close:popup'), ('temp', '차가운 음료', 'opt:temp=ICE'), ('add', '주문 내역에 추가', 'add:cart'), ('pay', '결제하기', 'pay:go')] pay None [{'base': '유자차', 'temp': 'ICE', 'size': None, 'qty': 1, 'price': 3200}]
+   fable_36 4 FAIL 치즈 돈까스 None M here None <ask size > |  | last [('togo', '매장', 'start:here'), ('ask', "['치즈 돈까스 모짜렐라가 가득', '매운 돈까스 청양고추 소스']", None)] menu None []
+   fable_36 5 FAIL 안심 돈까스 None L togo ('promo', 3) <lost none of the choices > | [('add', '주문 내역에 추가', 'add:cart'), ('add', '주문 내역에 추가', 'add:cart'), ('add', '주문 내역에 추가', 'add:cart')] | last [('add', '주문 내역에 추가', 'add:cart'), ('add', '주문 내역에 추가', 'add:cart'), ('add', '주문 내역에 추가', 'add:cart'), ('ASK', '곱빼기(L) / 밥많이 / 소스 따로', None)] options None []
+   fable_36 6 ok-but-wrong 아메리카노 ICE None here ('timeout', 4) <finish payment screen > | [('add', '0개 담음 0원', None), ('add', '0개 담음 0원', None), ('add', '0개 담음 0원', None), ('add', '0개 담음 0원', None)] | last [('item', '아메리카노 식후 커피', 'item:d5'), ('temp', '차가운 음료', 'opt:temp=ICE'), ('add', '주문 내역에 추가', 'add:cart'), ('pay', '결제하기', 'pay:go')] pay None [{'base': '아메리카노', 'temp': 'ICE', 'size': None, 'qty': 1, 'price': 1800}]
+   fable_36 7 FAIL 안심 돈까스 None M togo ('notice', 5) <lost none of the choices > | [('add', '주문 내역에 추가', 'add:cart'), ('add', '주문 내역에 추가', 'add:cart'), ('add', '주문 내역에 추가', 'add:cart')] | last [('add', '주문 내역에 추가', 'add:cart'), ('add', '주문 내역에 추가', 'add:cart'), ('add', '주문 내역에 추가', 'add:cart'), ('ASK', '곱빼기(L) / 밥많이 / 소스 따로', None)] options None []
+fable_36 [2, 8, 17] 224
+neon_35 [8, 8, 0] 313
+neon_36 [8, 8, 0] 388
+TOTAL [26, 48, 19]
